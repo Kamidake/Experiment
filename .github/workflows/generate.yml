@@ -2,8 +2,8 @@ name: Generate M3U8 and EPG
 
 on:
   schedule:
-    # Every 6 hours (UTC)
-    - cron: "0 */6 * * *"
+    # Every 15 minutes (UTC)
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
