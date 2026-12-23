@@ -1,4 +1,3 @@
-import os
 import re
 import urllib.request
 from pathlib import Path
@@ -6,13 +5,13 @@ from pathlib import Path
 SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8")
 
-# Customize your filters (case-insensitive).
-# Leave INCLUDE_KEYWORDS empty to keep everything not excluded.
-INCLUDE_KEYWORDS = []  # e.g., ["NBA", "UFC", "BOXING", "WWE"]
-EXCLUDE_KEYWORDS = []  # e.g., ["NFL", "NHL", "MLB"]
+# Case-insensitive filters
+INCLUDE_KEYWORDS = []          # e.g., ["UFC", "BOXING"] — leave empty if relying on NBA_REFERRER_ONLY
+EXCLUDE_KEYWORDS = []          # e.g., ["NFL", "NHL", "MLB"]
+REQUIRE_NBA_REFERRER = True    # True = allow streams whose http-referrer contains "nba"
 
 # Optional: override the group-title for all kept entries (set to None to keep original)
-FORCE_GROUP_TITLE = None  # e.g., "Live Sports"
+FORCE_GROUP_TITLE = None
 
 
 def fetch_playlist(url: str) -> str:
@@ -36,14 +35,11 @@ def parse_entries(m3u_text: str):
         if line.startswith("#EXTM3U"):
             continue
         elif line.startswith("#EXTINF"):
-            if current_meta:
-                current_meta = []
-            current_meta.append(line)
+            current_meta = [line]
         elif line.startswith("#"):
             if current_meta:
                 current_meta.append(line)
         else:
-            # Stream URL line
             if current_meta:
                 entries.append((current_meta, line))
                 current_meta = []
@@ -51,13 +47,43 @@ def parse_entries(m3u_text: str):
     return entries
 
 
-def matches_filters(extinf_line: str) -> bool:
-    text = extinf_line.lower()
-    if EXCLUDE_KEYWORDS and any(k.lower() in text for k in EXCLUDE_KEYWORDS):
-        return False
-    if INCLUDE_KEYWORDS and not any(k.lower() in text for k in INCLUDE_KEYWORDS):
-        return False
-    return True
+def extract_http_referrer(meta_lines: list[str], stream_url: str) -> str:
+    """Extracts http-referrer from #EXTVLCOPT, #EXTINF attributes, or URL params."""
+    blob = "\n".join(meta_lines + [stream_url])
+
+    # Matches #EXTVLCOPT:http-referrer=... or http-referrer="..." or referrer=...
+    patterns = [
+        r"http-referrer\s*=\s*['\"]?([^'\"\r\n|]+)",
+        r"referrer\s*=\s*['\"]?([^'\"\r\n|]+)",
+    ]
+    found = []
+    for pat in patterns:
+        found.extend(re.findall(pat, blob, flags=re.IGNORECASE))
+
+    return " ".join(found).lower()
+
+
+def matches_filters(meta_lines: list[str], stream_url: str) -> bool:
+    extinf = meta_lines[0].lower()
+    referrer = extract_http_referrer(meta_lines, stream_url)
+
+    # 1. Exclude keywords (checked against metadata + referrer)
+    if EXCLUDE_KEYWORDS:
+        combined = f"{extinf}\n{referrer}"
+        if any(k.lower() in combined for k in EXCLUDE_KEYWORDS):
+            return False
+
+    # 2. Allow if http-referrer contains "nba"
+    has_nba_referrer = bool(re.search(r"\bnba\b", referrer)) or ("nba" in referrer)
+    if REQUIRE_NBA_REFERRER and has_nba_referrer:
+        return True
+
+    # 3. Otherwise fall back to INCLUDE_KEYWORDS (if any)
+    if INCLUDE_KEYWORDS:
+        return any(k.lower() in extinf for k in INCLUDE_KEYWORDS)
+
+    # If REQUIRE_NBA_REFERRER is True and INCLUDE_KEYWORDS is empty, only NBA referrers pass
+    return not REQUIRE_NBA_REFERRER
 
 
 def transform_extinf(extinf_line: str) -> str:
@@ -69,7 +95,6 @@ def transform_extinf(extinf_line: str) -> str:
                 extinf_line,
             )
         else:
-            # Insert group-title right after #EXTINF:-1
             extinf_line = extinf_line.replace(
                 "#EXTINF:-1",
                 f'#EXTINF:-1 group-title="{FORCE_GROUP_TITLE}"',
@@ -86,12 +111,10 @@ def main():
     kept = 0
 
     for meta_lines, stream_url in entries:
-        extinf = meta_lines[0]
-        if not matches_filters(extinf):
+        if not matches_filters(meta_lines, stream_url):
             continue
 
-        out_lines.append(transform_extinf(extinf))
-        # Keep any extra tags like #EXTVLCOPT
+        out_lines.append(transform_extinf(meta_lines[0]))
         for extra in meta_lines[1:]:
             out_lines.append(extra)
         out_lines.append(stream_url)
