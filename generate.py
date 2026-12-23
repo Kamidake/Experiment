@@ -1,3 +1,4 @@
+import concurrent.futures
 import re
 import urllib.error
 import urllib.request
@@ -20,6 +21,12 @@ TVG_ID_START = 1
 
 # Set True to also strip dates/times from the display name after the comma in #EXTINF
 STRIP_DISPLAY_NAME_SCHEDULE = True
+
+# Stream liveness / playability check settings
+CHECK_STREAMS = True
+STREAM_TIMEOUT_SECONDS = 8
+STREAM_CHECK_WORKERS = 16
+MAX_PLAYLIST_BYTES = 2 * 1024 * 1024  # 2 MB cap when inspecting nested M3U8 manifests
 
 # Rolling placeholder EPG window (hours per programme block)
 EPG_BLOCK_HOURS = 3
@@ -64,7 +71,7 @@ SCHEDULE_STRIP_PATTERNS = [
 ]
 
 
-def fetch_playlist(url: str) -> str:
+def fetch_text(url: str, timeout: int = 30) -> str:
     req = urllib.request.Request(
         url,
         headers={
@@ -72,10 +79,93 @@ def fetch_playlist(url: str) -> str:
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read().decode("utf-8", errors="replace")
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Failed to fetch playlist from {url}: {exc}") from exc
+        raise RuntimeError(f"Failed to fetch {url}: {exc}") from exc
+
+
+def _resolve_manifest_url(base_url: str, uri: str) -> str:
+    uri = uri.strip()
+    if uri.startswith(("http://", "https://")):
+        return uri
+    return urllib.parse.urljoin(base_url, uri)
+
+
+def is_stream_playable(url: str, timeout: int = STREAM_TIMEOUT_SECONDS) -> bool:
+    """Best-effort HTTP playability probe for direct and HLS (.m3u8) streams."""
+    if not url.startswith(("http://", "https://")):
+        return False
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "*/*",
+        "Range": "bytes=0-16383",
+    }
+
+    for method in ("GET", "HEAD"):
+        req = urllib.request.Request(url, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", None) or resp.getcode()
+                if status is None or status >= 400:
+                    continue
+
+                if method == "HEAD":
+                    return True
+
+                content_type = (resp.headers.get("Content-Type") or "").lower()
+                final_url = resp.geturl() or url
+                sample = resp.read(MAX_PLAYLIST_BYTES)
+
+                if not sample:
+                    # Some live servers return 200 with empty body on ranged GET
+                    return True
+
+                text_preview = sample.decode("utf-8", errors="ignore")
+                if "#EXTM3U" in text_preview or "mpegurl" in content_type or final_url.lower().endswith(".m3u8"):
+                    # Verify at least one variant or media segment URI exists
+                    lines = [
+                        line.strip()
+                        for line in text_preview.splitlines()
+                        if line.strip() and not line.strip().startswith("#")
+                    ]
+                    if not lines:
+                        return False
+                    segment_url = _resolve_manifest_url(final_url, lines[0])
+                    seg_req = urllib.request.Request(
+                        segment_url,
+                        headers={
+                            "User-Agent": headers["User-Agent"],
+                            "Range": "bytes=0-4095",
+                        },
+                    )
+                    try:
+                        with urllib.request.urlopen(seg_req, timeout=timeout) as seg_resp:
+                            seg_status = getattr(seg_resp, "status", None) or seg_resp.getcode()
+                            return seg_status is not None and seg_status < 400
+                    except Exception:
+                        return False
+
+                # Reject obvious HTML error pages masquerading as streams
+                lowered = text_preview.lstrip().lower()
+                if "html" in content_type and (lowered.startswith("<!doctype html") or lowered.startswith("<html")):
+                    return False
+
+                return True
+        except urllib.error.HTTPError as exc:
+            # 405/501 on HEAD can fall through; 403/404/5xx usually mean dead/blocked
+            if method == "HEAD" and exc.code in (405, 501):
+                continue
+            if method == "GET" and exc.code == 416:
+                return True
+            return False
+        except Exception:
+            if method == "GET":
+                continue
+            return False
+
+    return False
 
 
 def parse_entries(m3u_text: str):
@@ -215,21 +305,41 @@ def build_xmltv(channels: list[dict]) -> str:
 
 
 def main() -> None:
-    raw_text = fetch_playlist(SOURCE_URL)
+    raw_text = fetch_text(SOURCE_URL, timeout=30)
     header, entries = parse_entries(raw_text)
 
     if "#EXTINF" not in raw_text:
         print("Warning: source response did not contain any #EXTINF lines.")
 
+    filtered_entries = [
+        (meta_lines, stream_url)
+        for meta_lines, stream_url in entries
+        if matches_filters(meta_lines[0], meta_lines[1:], stream_url)
+    ]
+
+    if CHECK_STREAMS and filtered_entries:
+        urls = [url for _, url in filtered_entries]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=STREAM_CHECK_WORKERS) as pool:
+            playable_flags = list(pool.map(is_stream_playable, urls))
+
+        playable_entries = [
+            entry for entry, ok in zip(filtered_entries, playable_flags) if ok
+        ]
+        dropped_dead = len(filtered_entries) - len(playable_entries)
+        print(
+            f"Stream check: {len(playable_entries)} playable, "
+            f"{dropped_dead} removed (dead/unreachable)."
+        )
+    else:
+        playable_entries = filtered_entries
+
     out_lines = [header]
     channels: list[dict] = []
     kept = 0
 
-    for meta_lines, stream_url in entries:
+    for meta_lines, stream_url in playable_entries:
         extinf = meta_lines[0]
         extras = meta_lines[1:]
-        if not matches_filters(extinf, extras, stream_url):
-            continue
 
         tvg_number = TVG_ID_START + kept
         updated_extinf, channel_id = transform_extinf(extinf, tvg_number)
