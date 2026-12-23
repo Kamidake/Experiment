@@ -1,4 +1,4 @@
-import hashlib
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -6,145 +6,99 @@ from pathlib import Path
 SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8")
 
-# Filter tuning
-ALLOW_NBA_REFERRER = True
-EXTRA_INCLUDE_KEYWORDS: list[str] = []   # Optional extra #EXTINF matches, e.g. ["NBA Finals"]
-EXCLUDE_KEYWORDS: list[str] = []         # Drop if matched in #EXTINF or referrer
+# Customize your filters (case-insensitive).
+# Leave INCLUDE_KEYWORDS empty to keep everything not excluded.
+INCLUDE_KEYWORDS = []  # e.g., ["NBA", "UFC", "BOXING", "WWE"]
+EXCLUDE_KEYWORDS = []  # e.g., ["NFL", "NHL", "MLB"]
 
-# Optional metadata overrides
-FORCE_GROUP_TITLE: str | None = None     # e.g. "NBA" or None to keep original
-DEDUPLICATE = True
-REQUEST_TIMEOUT = 30
-
-REFERRER_PATTERNS = (
-    re.compile(r"(?i)#EXTVLCOPT:http-referrer=([^\r\n]+)"),
-    re.compile(r"(?i)\bhttp-referrer\s*=\s*['\"]?([^'\"\r\n|]+)"),
-    re.compile(r"(?i)\breferrer\s*=\s*['\"]?([^'\"\r\n|]+)"),
-    re.compile(r"(?i)\|(?:referer|http-referrer)=([^&\r\n|]+)"),
-)
-
-NBA_WORD_RE = re.compile(r"(?i)(?:^|[^a-z0-9])nba(?:$|[^a-z0-9])")
+# Optional: override the group-title for all kept entries (set to None to keep original)
+FORCE_GROUP_TITLE = None  # e.g., "Live Sports"
 
 
 def fetch_playlist(url: str) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "*/*",
+            "User-Agent": "Mozilla/5.0 (compatible; PlaylistGenerator/1.0)",
         },
     )
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+    with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
 
 def parse_entries(m3u_text: str):
+    """Groups #EXTINF blocks with any attached options and their stream URL."""
+    lines = [line.strip() for line in m3u_text.splitlines() if line.strip()]
     entries = []
-    meta_lines: list[str] = []
+    current_meta = []
 
-    for raw_line in m3u_text.splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#EXTM3U"):
+    for line in lines:
+        if line.startswith("#EXTM3U"):
             continue
-        if line.startswith("#EXTINF"):
-            meta_lines = [line]
+        elif line.startswith("#EXTINF"):
+            if current_meta:
+                current_meta = []
+            current_meta.append(line)
         elif line.startswith("#"):
-            if meta_lines:
-                meta_lines.append(line)
+            if current_meta:
+                current_meta.append(line)
         else:
-            if meta_lines:
-                entries.append((meta_lines, line))
-                meta_lines = []
+            # Stream URL line
+            if current_meta:
+                entries.append((current_meta, line))
+                current_meta = []
 
     return entries
 
 
-def extract_referrer(meta_lines: list[str], stream_url: str) -> str:
-    haystack = "\n".join((*meta_lines, stream_url))
-    matches: list[str] = []
-    for pattern in REFERRER_PATTERNS:
-        for match in pattern.findall(haystack):
-            cleaned = match.strip()
-            if cleaned and cleaned not in matches:
-                matches.append(cleaned)
-    return " | ".join(matches)
-
-
-def is_excluded(extinf: str, referrer: str) -> bool:
-    if not EXCLUDE_KEYWORDS:
+def matches_filters(extinf_line: str) -> bool:
+    text = extinf_line.lower()
+    if EXCLUDE_KEYWORDS and any(k.lower() in text for k in EXCLUDE_KEYWORDS):
         return False
-    combined = f"{extinf}\n{referrer}".lower()
-    return any(kw.lower() in combined for kw in EXCLUDE_KEYWORDS)
-
-
-def is_allowed(extinf: str, referrer: str) -> bool:
-    if is_excluded(extinf, referrer):
+    if INCLUDE_KEYWORDS and not any(k.lower() in text for k in INCLUDE_KEYWORDS):
         return False
-
-    nba_hit = ALLOW_NBA_REFERRER and bool(NBA_WORD_RE.search(referrer))
-    extra_hit = bool(EXTRA_INCLUDE_KEYWORDS) and any(
-        kw.lower() in extinf.lower() for kw in EXTRA_INCLUDE_KEYWORDS
-    )
-
-    if ALLOW_NBA_REFERRER or EXTRA_INCLUDE_KEYWORDS:
-        return nba_hit or extra_hit
-
     return True
 
 
-def apply_group_title(extinf: str, group_title: str | None) -> str:
-    if not group_title:
-        return extinf
-    safe_title = group_title.replace('"', "")
-    if 'group-title="' in extinf:
-        return re.sub(r'group-title="[^"]*"', f'group-title="{safe_title}"', extinf, count=1)
-    if "," in extinf:
-        prefix, rest = extinf.split(",", 1)
-        return f'{prefix} group-title="{safe_title}",{rest}'
-    return f'{extinf} group-title="{safe_title}"'
+def transform_extinf(extinf_line: str) -> str:
+    if FORCE_GROUP_TITLE:
+        if 'group-title="' in extinf_line:
+            extinf_line = re.sub(
+                r'group-title="[^"]*"',
+                f'group-title="{FORCE_GROUP_TITLE}"',
+                extinf_line,
+            )
+        else:
+            # Insert group-title right after #EXTINF:-1
+            extinf_line = extinf_line.replace(
+                "#EXTINF:-1",
+                f'#EXTINF:-1 group-title="{FORCE_GROUP_TITLE}"',
+                1,
+            )
+    return extinf_line
 
 
-def main() -> None:
+def main():
     raw_text = fetch_playlist(SOURCE_URL)
     entries = parse_entries(raw_text)
 
-    seen_keys: set[str] = set()
-    output_lines = ["#EXTM3U"]
+    out_lines = ["#EXTM3U"]
     kept = 0
-    skipped_dupes = 0
 
     for meta_lines, stream_url in entries:
         extinf = meta_lines[0]
-        referrer = extract_referrer(meta_lines, stream_url)
-
-        if not is_allowed(extinf, referrer):
+        if not matches_filters(extinf):
             continue
 
-        dedupe_key = f"{referrer.lower()}||{stream_url.strip()}"
-        if DEDUPLICATE and dedupe_key in seen_keys:
-            skipped_dupes += 1
-            continue
-        seen_keys.add(dedupe_key)
-
-        output_lines.append(apply_group_title(extinf, FORCE_GROUP_TITLE))
-        output_lines.extend(meta_lines[1:])
-        output_lines.append(stream_url)
+        out_lines.append(transform_extinf(extinf))
+        # Keep any extra tags like #EXTVLCOPT
+        for extra in meta_lines[1:]:
+            out_lines.append(extra)
+        out_lines.append(stream_url)
         kept += 1
 
-    new_content = "\n".join(output_lines) + "\n"
-    new_hash = hashlib.sha256(new_content.encode("utf-8")).hexdigest()
-
-    old_hash = None
-    if OUTPUT_FILE.exists():
-        old_hash = hashlib.sha256(OUTPUT_FILE.read_bytes()).hexdigest()
-
-    if new_hash != old_hash:
-        tmp_file = OUTPUT_FILE.with_suffix(".m3u8.tmp")
-        tmp_file.write_text(new_content, encoding="utf-8")
-        tmp_file.replace(OUTPUT_FILE)
-        print(f"Updated {OUTPUT_FILE}: {kept}/{len(entries)} kept (deduped={skipped_dupes})")
-    else:
-        print(f"No changes in {OUTPUT_FILE}: {kept}/{len(entries)} kept (deduped={skipped_dupes})")
+    OUTPUT_FILE.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    print(f"Saved {kept} entries (out of {len(entries)}) to {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
