@@ -14,7 +14,11 @@ EXCLUDE_KEYWORDS: list[str] = []  # e.g., ["NFL", "NHL", "MLB"]
 # Optional: override the group-title for all kept entries (set to None to keep original)
 FORCE_GROUP_TITLE: str | None = None  # e.g., "Live Sports"
 
+# Starting number for sequential tvg-id values on kept entries (formatted as live-<n>)
+TVG_ID_START = 1
+
 GROUP_TITLE_RE = re.compile(r"""group-title=(["']).*?\1""", re.IGNORECASE)
+TVG_ID_RE = re.compile(r"""tvg-id=(["']).*?\1""", re.IGNORECASE)
 EXTINF_PREFIX_RE = re.compile(r"^(#EXTINF:[^,\s]*)")
 
 
@@ -64,20 +68,28 @@ def matches_filters(extinf_line: str, extra_lines: list[str], stream_url: str) -
     return True
 
 
-def transform_extinf(extinf_line: str) -> str:
-    if not FORCE_GROUP_TITLE:
-        return extinf_line
+def transform_extinf(extinf_line: str, tvg_number: int) -> str:
+    id_attr = f'tvg-id="live-{tvg_number}"'
 
-    safe_group = FORCE_GROUP_TITLE.replace('"', "'")
-    replacement = f'group-title="{safe_group}"'
+    if TVG_ID_RE.search(extinf_line):
+        extinf_line = TVG_ID_RE.sub(id_attr, extinf_line, count=1)
+    elif EXTINF_PREFIX_RE.match(extinf_line):
+        extinf_line = EXTINF_PREFIX_RE.sub(rf"\1 {id_attr}", extinf_line, count=1)
+    else:
+        extinf_line = f"{extinf_line} {id_attr}"
 
-    if GROUP_TITLE_RE.search(extinf_line):
-        return GROUP_TITLE_RE.sub(replacement, extinf_line, count=1)
+    if FORCE_GROUP_TITLE:
+        safe_group = FORCE_GROUP_TITLE.replace('"', "'")
+        replacement = f'group-title="{safe_group}"'
 
-    if EXTINF_PREFIX_RE.match(extinf_line):
-        return EXTINF_PREFIX_RE.sub(rf"\1 {replacement}", extinf_line, count=1)
+        if GROUP_TITLE_RE.search(extinf_line):
+            extinf_line = GROUP_TITLE_RE.sub(replacement, extinf_line, count=1)
+        elif EXTINF_PREFIX_RE.match(extinf_line):
+            extinf_line = EXTINF_PREFIX_RE.sub(rf"\1 {replacement}", extinf_line, count=1)
+        else:
+            extinf_line = f"{extinf_line} {replacement}"
 
-    return f"{extinf_line} {replacement}"
+    return extinf_line
 
 
 def main() -> None:
@@ -93,7 +105,8 @@ def main() -> None:
         if not matches_filters(extinf, extras, stream_url):
             continue
 
-        out_lines.append(transform_extinf(extinf))
+        tvg_number = TVG_ID_START + kept
+        out_lines.append(transform_extinf(extinf, tvg_number))
         out_lines.extend(extras)
         out_lines.append(stream_url)
         kept += 1
