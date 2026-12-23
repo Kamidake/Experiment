@@ -1,90 +1,90 @@
 #EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz"
-#EXTINF:-1 tvg-id="live-1" tvg-name="Detroit Pistons vs Atlanta Hawks (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/03f47c7316395517764ef6d0962efe73-thumbnail.jpg",Detroit Pistons vs Atlanta Hawks (DEC 24 @ 08:00 AM PHT)
+#EXTINF:-1 tvg-id="live-1" tvg-name="Detroit Pistons vs Atlanta Hawks" tvg-logo="https://static.ppvservices.st/assets/thumb/03f47c7316395517764ef6d0962efe73-thumbnail.jpg",Detroit Pistons vs Atlanta Hawks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba.m3u8
-#EXTINF:-1 tvg-id="live-2" tvg-name="Chicago Bulls vs Miami Heat (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/150dcb9ad7e48d6f99dbc00333dbe0cb-thumbnail.jpg",Chicago Bulls vs Miami Heat (DEC 24 @ 08:30 AM PHT)
+#EXTINF:-1 tvg-id="live-2" tvg-name="Chicago Bulls vs Miami Heat" tvg-logo="https://static.ppvservices.st/assets/thumb/150dcb9ad7e48d6f99dbc00333dbe0cb-thumbnail.jpg",Chicago Bulls vs Miami Heat
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba6.m3u8
-#EXTINF:-1 tvg-id="live-3" tvg-name="Houston Rockets vs Philadelphia 76ers (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/72edee6c1c33d4d287d174174878e7a1-thumbnail.jpg",Houston Rockets vs Philadelphia 76ers (DEC 24 @ 08:30 AM PHT)
+#EXTINF:-1 tvg-id="live-3" tvg-name="Houston Rockets vs Philadelphia 76ers" tvg-logo="https://static.ppvservices.st/assets/thumb/72edee6c1c33d4d287d174174878e7a1-thumbnail.jpg",Houston Rockets vs Philadelphia 76ers
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba8.m3u8
-#EXTINF:-1 tvg-id="live-4" tvg-name="Portland Trail Blazers vs Boston Celtics (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/eab3e66802f1e6781c67197c869c883a-thumbnail.jpg",Portland Trail Blazers vs Boston Celtics (DEC 24 @ 08:30 AM PHT)
+#EXTINF:-1 tvg-id="live-4" tvg-name="Portland Trail Blazers vs Boston Celtics" tvg-logo="https://static.ppvservices.st/assets/thumb/eab3e66802f1e6781c67197c869c883a-thumbnail.jpg",Portland Trail Blazers vs Boston Celtics
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba4.m3u8
-#EXTINF:-1 tvg-id="live-5" tvg-name="San Antonio Spurs vs Brooklyn Nets (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/11cfb7350f3f6a274f438487bd0703f0-thumbnail.jpg",San Antonio Spurs vs Brooklyn Nets (DEC 24 @ 08:30 AM PHT)
+#EXTINF:-1 tvg-id="live-5" tvg-name="San Antonio Spurs vs Brooklyn Nets" tvg-logo="https://static.ppvservices.st/assets/thumb/11cfb7350f3f6a274f438487bd0703f0-thumbnail.jpg",San Antonio Spurs vs Brooklyn Nets
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba5.m3u8
-#EXTINF:-1 tvg-id="live-6" tvg-name="Utah Jazz vs New York Knicks (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/21e715dfaabb711099c44535133f4321-thumbnail.jpg",Utah Jazz vs New York Knicks (DEC 24 @ 08:30 AM PHT)
+#EXTINF:-1 tvg-id="live-6" tvg-name="Utah Jazz vs New York Knicks" tvg-logo="https://static.ppvservices.st/assets/thumb/21e715dfaabb711099c44535133f4321-thumbnail.jpg",Utah Jazz vs New York Knicks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba7.m3u8
-#EXTINF:-1 tvg-id="live-7" tvg-name="Minnesota Timberwolves vs Milwaukee Bucks (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/ea1c0a458d7d3c43ec078795eb5189d3-thumbnail.jpg",Minnesota Timberwolves vs Milwaukee Bucks (DEC 24 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-7" tvg-name="Minnesota Timberwolves vs Milwaukee Bucks" tvg-logo="https://static.ppvservices.st/assets/thumb/ea1c0a458d7d3c43ec078795eb5189d3-thumbnail.jpg",Minnesota Timberwolves vs Milwaukee Bucks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba10.m3u8
-#EXTINF:-1 tvg-id="live-8" tvg-name="Oklahoma City Thunder vs New Orleans Pelicans (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/30d7ad9bcf539899e66da0106add43a5-thumbnail.jpg",Oklahoma City Thunder vs New Orleans Pelicans (DEC 24 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-8" tvg-name="Oklahoma City Thunder vs New Orleans Pelicans" tvg-logo="https://static.ppvservices.st/assets/thumb/30d7ad9bcf539899e66da0106add43a5-thumbnail.jpg",Oklahoma City Thunder vs New Orleans Pelicans
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba11.m3u8
-#EXTINF:-1 tvg-id="live-9" tvg-name="Toronto Raptors vs Memphis Grizzlies (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/488366d8594786109bf251f999c3552c-thumbnail.jpg",Toronto Raptors vs Memphis Grizzlies (DEC 24 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-9" tvg-name="Toronto Raptors vs Memphis Grizzlies" tvg-logo="https://static.ppvservices.st/assets/thumb/488366d8594786109bf251f999c3552c-thumbnail.jpg",Toronto Raptors vs Memphis Grizzlies
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba9.m3u8
-#EXTINF:-1 tvg-id="live-10" tvg-name="AEW (DEC 24 PHT)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",AEW (DEC 24 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-10" tvg-name="AEW" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",AEW
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/aew.m3u8
-#EXTINF:-1 tvg-id="live-11" tvg-name="Indiana Pacers vs Phoenix Suns (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/d43dd75ae7c3ac2012b39a488742d0c1-thumbnail.jpg",Indiana Pacers vs Phoenix Suns (DEC 24 @ 10:00 AM PHT)
+#EXTINF:-1 tvg-id="live-11" tvg-name="Indiana Pacers vs Phoenix Suns" tvg-logo="https://static.ppvservices.st/assets/thumb/d43dd75ae7c3ac2012b39a488742d0c1-thumbnail.jpg",Indiana Pacers vs Phoenix Suns
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba12.m3u8
-#EXTINF:-1 tvg-id="live-12" tvg-name="Dallas Mavericks vs Sacramento Kings (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/a3a1455d062413c7b2ba24823f283f09-thumbnail.jpg",Dallas Mavericks vs Sacramento Kings (DEC 24 @ 11:00 AM PHT)
+#EXTINF:-1 tvg-id="live-12" tvg-name="Dallas Mavericks vs Sacramento Kings" tvg-logo="https://static.ppvservices.st/assets/thumb/a3a1455d062413c7b2ba24823f283f09-thumbnail.jpg",Dallas Mavericks vs Sacramento Kings
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/nba-streams-14
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba14.m3u8
-#EXTINF:-1 tvg-id="live-13" tvg-name="Denver Nuggets vs Los Angeles Lakers (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/6ff128dc73ca4ad510ddebd135492470-thumbnail.jpg",Denver Nuggets vs Los Angeles Lakers (DEC 24 @ 11:00 AM PHT)
+#EXTINF:-1 tvg-id="live-13" tvg-name="Denver Nuggets vs Los Angeles Lakers" tvg-logo="https://static.ppvservices.st/assets/thumb/6ff128dc73ca4ad510ddebd135492470-thumbnail.jpg",Denver Nuggets vs Los Angeles Lakers
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/nba13.m3u8
-#EXTINF:-1 tvg-id="live-14" tvg-name="Golden State Warriors vs Los Angeles Clippers (DEC 24 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/c6462fe3cdc4e3d5042c9d848f261423-thumbnail.jpg",Golden State Warriors vs Los Angeles Clippers (DEC 24 @ 11:30 AM PHT)
+#EXTINF:-1 tvg-id="live-14" tvg-name="Golden State Warriors vs Los Angeles Clippers" tvg-logo="https://static.ppvservices.st/assets/thumb/c6462fe3cdc4e3d5042c9d848f261423-thumbnail.jpg",Golden State Warriors vs Los Angeles Clippers
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/wnba2.m3u8
-#EXTINF:-1 tvg-id="live-15" tvg-name="TNA (DEC 25 PHT)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",TNA (DEC 25 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-15" tvg-name="TNA" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",TNA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/ppv2.m3u8
-#EXTINF:-1 tvg-id="live-16" tvg-name="WWE Smackdown (DEC 26 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg",WWE Smackdown (DEC 26 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-16" tvg-name="WWE Smackdown" tvg-logo="https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg",WWE Smackdown
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/wwe.m3u8
-#EXTINF:-1 tvg-id="live-17" tvg-name="WWE RAW (DEC 29 PHT)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE RAW (DEC 29 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-17" tvg-name="WWE RAW" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE RAW
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
 https://admin2.formaturamaxi.com.br/wwe.m3u8
-#EXTINF:-1 tvg-id="live-18" tvg-name="WWE NXT (DEC 30 PHT)" tvg-logo="https://static.ppvservices.st/assets/thumb/ef5595e08561ede45c52b36a0b62af76-thumbnail.jpg",WWE NXT (DEC 30 @ 09:00 AM PHT)
+#EXTINF:-1 tvg-id="live-18" tvg-name="WWE NXT" tvg-logo="https://static.ppvservices.st/assets/thumb/ef5595e08561ede45c52b36a0b62af76-thumbnail.jpg",WWE NXT
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://roxiestreams.info/
 #EXTVLCOPT:http-origin=https://roxiestreams.info
