@@ -18,6 +18,9 @@ EXCLUDE_KEYWORDS: list[str] = []  # e.g., ["NFL", "NHL", "MLB"]
 # Starting number for sequential tvg-id values on kept entries (formatted as live-<n>)
 TVG_ID_START = 1
 
+# Set True to also strip dates/times from the display name after the comma in #EXTINF
+STRIP_DISPLAY_NAME_SCHEDULE = True
+
 # Rolling placeholder EPG window (hours per programme block)
 EPG_BLOCK_HOURS = 3
 EPG_BLOCKS_PER_CHANNEL = 8
@@ -30,19 +33,32 @@ EXTINF_PREFIX_RE = re.compile(r"^(#EXTINF:[^,\s]*)")
 CHANNEL_NAME_RE = re.compile(r",(.*)$")
 XML_INVALID_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
-# Date/time patterns to strip from tvg-name in output.m3u8
 SCHEDULE_STRIP_PATTERNS = [
-    re.compile(r"\s*[@|/-]?\s*\b\d{4}-\d{1,2}-\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?\b"),
+    # Parenthesized or bracketed date/time blocks: (Dec 24 8:00 PM), [2026-12-24]
     re.compile(
-        r"\s*[@|/-]?\s*\b\d{1,2}/\d{1,2}/\d{4}(?:\s+\d{1,2}:\d{2}(?:\s*[AP]M)?)?\b",
+        r"\s*[\(\[][^)\]]*(?:\d{1,2}[:/.-]\d{1,2}|[A-Za-z]{3,9}\s+\d{1,2})[^)\]]*[\)\]]"
+    ),
+    # ISO / YYYY-MM-DD with optional time and TZ
+    re.compile(
+        r"\s*[@|/-]?\s*\b\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?"
+        r"(?:\s*(?:AM|PM|UTC|GMT|PHT|PST|EST))?\b",
         re.IGNORECASE,
     ),
+    # Numeric dates with year: MM/DD/YYYY or DD/MM/YYYY
     re.compile(
-        r"\s*[@|/-]?\s*\b[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}(?:\s+\d{1,2}:\d{2}(?:\s*[AP]M)?)?\b",
+        r"\s*[@|/-]?\s*\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)?\b",
         re.IGNORECASE,
     ),
+    # Named month + day (+ optional year / @ / time / TZ): Dec 24, Dec 24 @ 8:00 PM, Dec 24, 2026
     re.compile(
-        r"\s*[@|/-]?\s*\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|UTC|GMT|PHT|PST|EST)?\b",
+        r"\s*[@|/-]?\s*\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+"
+        r"\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{2,4})?"
+        r"(?:\s*[@T\s-]?\s*\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|UTC|GMT|PHT|PST|EST)?)?\b",
+        re.IGNORECASE,
+    ),
+    # Standalone times / TZ suffixes
+    re.compile(
+        r"\s*[@|/-]?\s*\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|UTC|GMT|PHT|PST|EST)\b",
         re.IGNORECASE,
     ),
 ]
@@ -138,6 +154,12 @@ def transform_extinf(extinf_line: str, tvg_number: int) -> tuple[str, str]:
     if name_match:
         cleaned_tvg_name = strip_schedule_from_name(name_match.group(2)).replace('"', "'")
         extinf_line = TVG_NAME_RE.sub(f'tvg-name="{cleaned_tvg_name}"', extinf_line, count=1)
+
+    # Optionally strip date/time schedules from the display name after the comma
+    if STRIP_DISPLAY_NAME_SCHEDULE and "," in extinf_line:
+        prefix, display_name = extinf_line.split(",", 1)
+        cleaned_display = strip_schedule_from_name(display_name)
+        extinf_line = f"{prefix},{cleaned_display}"
 
     # Remove group-title attribute completely
     extinf_line = GROUP_TITLE_ATTR_RE.sub("", extinf_line)
