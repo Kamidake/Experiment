@@ -29,8 +29,9 @@ STREAM_TIMEOUT_SECONDS = 8
 STREAM_CHECK_WORKERS = 12
 MAX_PLAYLIST_BYTES = 2 * 1024 * 1024  # 2 MB cap when inspecting nested M3U8 manifests
 
-# Set True to inject #EXTVLCOPT:http-user-agent when a non-default UA passes the probe
+# Set True to inject #EXTVLCOPT lines when a non-default UA or Referer passes the probe
 INJECT_VLC_UA_OPT = True
+INJECT_VLC_REFERER_OPT = True
 
 USER_AGENT_CANDIDATES: list[str] = [
     # IPTV & media engines
@@ -48,6 +49,16 @@ USER_AGENT_CANDIDATES: list[str] = [
     "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
     "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
     "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 WebAppManager",
+]
+
+# Static Referer/Origin profiles (tuple: referer_or_None, origin_or_None)
+HEADER_PROFILES: list[tuple[str | None, str | None]] = [
+    (None, None),
+    ("{scheme}://{host}/", "{scheme}://{host}"),
+    ("{scheme}://{host}/", None),
+    ("https://ppv.atone77721.workers.dev/", "https://ppv.atone77721.workers.dev"),
+    ("https://sportswebcast.com/", "https://sportswebcast.com"),
+    ("https://www.google.com/", None),
 ]
 
 # Rolling placeholder EPG window (hours per programme block)
@@ -114,75 +125,106 @@ def _resolve_manifest_url(base_url: str, uri: str) -> str:
     return urllib.parse.urljoin(base_url, uri)
 
 
-def probe_stream_user_agents(
+def build_stream_header_profiles(stream_url: str) -> list[tuple[str | None, str | None]]:
+    parsed = urllib.parse.urlparse(stream_url)
+    scheme = parsed.scheme or "https"
+    host = parsed.netloc
+    seen: set[tuple[str | None, str | None]] = set()
+    profiles: list[tuple[str | None, str | None]] = []
+
+    for ref_tpl, orig_tpl in HEADER_PROFILES:
+        if not host and ("{host}" in (ref_tpl or "") or "{host}" in (orig_tpl or "")):
+            continue
+        ref = ref_tpl.format(scheme=scheme, host=host) if ref_tpl else None
+        orig = orig_tpl.format(scheme=scheme, host=host) if orig_tpl else None
+        key = (ref, orig)
+        if key in seen:
+            continue
+        seen.add(key)
+        profiles.append((ref, orig))
+
+    return profiles
+
+
+def probe_stream_headers(
     url: str,
     user_agents: list[str] = USER_AGENT_CANDIDATES,
     timeout: int = STREAM_TIMEOUT_SECONDS,
-) -> str | None:
-    """Returns the first User-Agent that makes the stream look playable, or None."""
+) -> tuple[str, str | None, str | None] | None:
+    """Returns (ua, referer, origin) that makes the stream look playable, or None."""
     if not url.startswith(("http://", "https://")):
         return None
 
-    for ua in user_agents:
-        headers = {
-            "User-Agent": ua,
-            "Accept": "*/*",
-            "Range": "bytes=0-16383",
-        }
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                status = getattr(resp, "status", None) or resp.getcode()
-                if status is None or status >= 400:
-                    continue
+    header_profiles = build_stream_header_profiles(url)
 
-                content_type = (resp.headers.get("Content-Type") or "").lower()
-                final_url = resp.geturl() or url
-                sample = resp.read(MAX_PLAYLIST_BYTES)
-                text_preview = sample.decode("utf-8", errors="ignore")
+    for referer, origin in header_profiles:
+        for ua in user_agents:
+            headers = {
+                "User-Agent": ua,
+                "Accept": "*/*",
+                "Range": "bytes=0-16383",
+            }
+            if referer:
+                headers["Referer"] = referer
+            if origin:
+                headers["Origin"] = origin
 
-                # Reject HTML error pages masquerading as streams
-                lowered = text_preview.lstrip().lower()
-                if "html" in content_type and (
-                    lowered.startswith("<!doctype html") or lowered.startswith("<html")
-                ):
-                    continue
-
-                # If HLS manifest, verify first variant/segment is also reachable with same UA
-                if (
-                    "#EXTM3U" in text_preview
-                    or "mpegurl" in content_type
-                    or final_url.lower().endswith(".m3u8")
-                ):
-                    seg_uris = [
-                        line.strip()
-                        for line in text_preview.splitlines()
-                        if line.strip() and not line.strip().startswith("#")
-                    ]
-                    if not seg_uris:
-                        continue
-                    seg_url = _resolve_manifest_url(final_url, seg_uris[0])
-                    seg_req = urllib.request.Request(
-                        seg_url,
-                        headers={"User-Agent": ua, "Range": "bytes=0-4095"},
-                    )
-                    try:
-                        with urllib.request.urlopen(seg_req, timeout=timeout) as seg_resp:
-                            seg_status = (
-                                getattr(seg_resp, "status", None) or seg_resp.getcode()
-                            )
-                            if seg_status is None or seg_status >= 400:
-                                continue
-                    except Exception:
+            req = urllib.request.Request(url, headers=headers, method="GET")
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    status = getattr(resp, "status", None) or resp.getcode()
+                    if status is None or status >= 400:
                         continue
 
-                return ua
-        except urllib.error.HTTPError as exc:
-            if exc.code == 416:
-                return ua
-            continue
-        except Exception:
-            continue
+                    content_type = (resp.headers.get("Content-Type") or "").lower()
+                    final_url = resp.geturl() or url
+                    sample = resp.read(MAX_PLAYLIST_BYTES)
+                    text_preview = sample.decode("utf-8", errors="ignore")
+
+                    # Reject HTML error pages masquerading as streams
+                    lowered = text_preview.lstrip().lower()
+                    if "html" in content_type and (
+                        lowered.startswith("<!doctype html") or lowered.startswith("<html")
+                    ):
+                        continue
+
+                    # If HLS manifest, verify first variant/segment is also reachable with same headers
+                    if (
+                        "#EXTM3U" in text_preview
+                        or "mpegurl" in content_type
+                        or final_url.lower().endswith(".m3u8")
+                    ):
+                        seg_uris = [
+                            line.strip()
+                            for line in text_preview.splitlines()
+                            if line.strip() and not line.strip().startswith("#")
+                        ]
+                        if not seg_uris:
+                            continue
+                        seg_url = _resolve_manifest_url(final_url, seg_uris[0])
+                        seg_headers = {"User-Agent": ua, "Range": "bytes=0-4095"}
+                        if referer:
+                            seg_headers["Referer"] = referer
+                        if origin:
+                            seg_headers["Origin"] = origin
+                        seg_req = urllib.request.Request(seg_url, headers=seg_headers)
+                        try:
+                            with urllib.request.urlopen(seg_req, timeout=timeout) as seg_resp:
+                                seg_status = (
+                                    getattr(seg_resp, "status", None) or seg_resp.getcode()
+                                )
+                                if seg_status is None or seg_status >= 400:
+                                    continue
+                        except Exception:
+                            continue
+
+                    return (ua, referer, origin)
+            except urllib.error.HTTPError as exc:
+                if exc.code == 416:
+                    return (ua, referer, origin)
+                continue
+            except Exception:
+                continue
 
     return None
 
@@ -336,21 +378,21 @@ def main() -> None:
         if matches_filters(meta_lines[0], meta_lines[1:], stream_url)
     ]
 
-    playable_items: list[tuple[list[str], str, str | None]] = []
+    playable_items: list[tuple[list[str], str, tuple[str, str | None, str | None] | None]] = []
 
     if CHECK_STREAMS and filtered_entries:
         urls = [url for _, url in filtered_entries]
         with concurrent.futures.ThreadPoolExecutor(max_workers=STREAM_CHECK_WORKERS) as pool:
-            winning_uas = list(pool.map(probe_stream_user_agents, urls))
+            probe_results = list(pool.map(probe_stream_headers, urls))
 
-        for (meta_lines, stream_url), ua in zip(filtered_entries, winning_uas):
-            if ua is not None:
-                playable_items.append((meta_lines, stream_url, ua))
+        for (meta_lines, stream_url), match in zip(filtered_entries, probe_results):
+            if match is not None:
+                playable_items.append((meta_lines, stream_url, match))
 
         dropped_dead = len(filtered_entries) - len(playable_items)
         print(
             f"Stream check: {len(playable_items)} playable, "
-            f"{dropped_dead} removed (dead/unreachable across all UAs)."
+            f"{dropped_dead} removed (dead/unreachable across all UA & header profiles)."
         )
     else:
         playable_items = [(meta, url, None) for meta, url in filtered_entries]
@@ -359,7 +401,7 @@ def main() -> None:
     channels: list[dict] = []
     kept = 0
 
-    for meta_lines, stream_url, winning_ua in playable_items:
+    for meta_lines, stream_url, winning_headers in playable_items:
         extinf = meta_lines[0]
         extras = list(meta_lines[1:])
 
@@ -367,10 +409,16 @@ def main() -> None:
         updated_extinf, channel_id = transform_extinf(extinf, tvg_number)
         out_lines.append(updated_extinf)
 
-        if INJECT_VLC_UA_OPT and winning_ua and winning_ua != USER_AGENT_CANDIDATES[0]:
-            ua_opt = f"#EXTVLCOPT:http-user-agent={winning_ua}"
-            if ua_opt not in extras:
-                extras.append(ua_opt)
+        if winning_headers:
+            winning_ua, winning_referer, _ = winning_headers
+            if INJECT_VLC_UA_OPT and winning_ua and winning_ua != USER_AGENT_CANDIDATES[0]:
+                ua_opt = f"#EXTVLCOPT:http-user-agent={winning_ua}"
+                if ua_opt not in extras:
+                    extras.append(ua_opt)
+            if INJECT_VLC_REFERER_OPT and winning_referer:
+                ref_opt = f"#EXTVLCOPT:http-referrer={winning_referer}"
+                if ref_opt not in extras:
+                    extras.append(ref_opt)
 
         out_lines.extend(extras)
         out_lines.append(stream_url)
