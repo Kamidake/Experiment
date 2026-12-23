@@ -15,9 +15,6 @@ EPG_FILE = Path("epg.xml").resolve()
 INCLUDE_KEYWORDS: list[str] = ["nba", "ufc", "boxing", "wwe", "aew", "tna"]
 EXCLUDE_KEYWORDS: list[str] = []  # e.g., ["NFL", "NHL", "MLB"]
 
-# Optional: override the group-title for all kept entries (set to None to keep original)
-FORCE_GROUP_TITLE: str | None = None  # e.g., "Live Sports"
-
 # Starting number for sequential tvg-id values on kept entries (formatted as live-<n>)
 TVG_ID_START = 1
 
@@ -25,12 +22,30 @@ TVG_ID_START = 1
 EPG_BLOCK_HOURS = 3
 EPG_BLOCKS_PER_CHANNEL = 8
 
-GROUP_TITLE_RE = re.compile(r"""group-title=(["']).*?\1""", re.IGNORECASE)
+GROUP_TITLE_ATTR_RE = re.compile(r"""\s*group-title=(["']).*?\1""", re.IGNORECASE)
 TVG_ID_RE = re.compile(r"""tvg-id=(["']).*?\1""", re.IGNORECASE)
 TVG_LOGO_RE = re.compile(r"""tvg-logo=(["'])(.*?)\1""", re.IGNORECASE)
+TVG_NAME_RE = re.compile(r"""tvg-name=(["'])(.*?)\1""", re.IGNORECASE)
 EXTINF_PREFIX_RE = re.compile(r"^(#EXTINF:[^,\s]*)")
 CHANNEL_NAME_RE = re.compile(r",(.*)$")
 XML_INVALID_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+# Date/time patterns to strip from tvg-name in output.m3u8
+SCHEDULE_STRIP_PATTERNS = [
+    re.compile(r"\s*[@|/-]?\s*\b\d{4}-\d{1,2}-\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?\b"),
+    re.compile(
+        r"\s*[@|/-]?\s*\b\d{1,2}/\d{1,2}/\d{4}(?:\s+\d{1,2}:\d{2}(?:\s*[AP]M)?)?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\s*[@|/-]?\s*\b[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}(?:\s+\d{1,2}:\d{2}(?:\s*[AP]M)?)?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\s*[@|/-]?\s*\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|UTC|GMT|PHT|PST|EST)?\b",
+        re.IGNORECASE,
+    ),
+]
 
 
 def fetch_playlist(url: str) -> str:
@@ -83,6 +98,16 @@ def sanitize_xml_text(value: str) -> str:
     return XML_INVALID_CHARS_RE.sub("", value)
 
 
+def strip_schedule_from_name(value: str) -> str:
+    cleaned = value
+    for pattern in SCHEDULE_STRIP_PATTERNS:
+        cleaned = pattern.sub(" ", cleaned)
+    cleaned = re.sub(r"\s*[-–—|@:/]+\s*$", "", cleaned)
+    cleaned = re.sub(r"^\s*[-–—|@:/]+\s*", "", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+    return cleaned or value.strip()
+
+
 def extract_channel_name(extinf_line: str, fallback_id: str) -> str:
     match = CHANNEL_NAME_RE.search(extinf_line)
     if match and match.group(1).strip():
@@ -108,16 +133,15 @@ def transform_extinf(extinf_line: str, tvg_number: int) -> tuple[str, str]:
     else:
         extinf_line = f"{extinf_line} {id_attr}"
 
-    if FORCE_GROUP_TITLE:
-        safe_group = FORCE_GROUP_TITLE.replace('"', "'")
-        replacement = f'group-title="{safe_group}"'
+    # Strip date/time schedules from tvg-name while keeping the channel/event label
+    name_match = TVG_NAME_RE.search(extinf_line)
+    if name_match:
+        cleaned_tvg_name = strip_schedule_from_name(name_match.group(2)).replace('"', "'")
+        extinf_line = TVG_NAME_RE.sub(f'tvg-name="{cleaned_tvg_name}"', extinf_line, count=1)
 
-        if GROUP_TITLE_RE.search(extinf_line):
-            extinf_line = GROUP_TITLE_RE.sub(replacement, extinf_line, count=1)
-        elif EXTINF_PREFIX_RE.match(extinf_line):
-            extinf_line = EXTINF_PREFIX_RE.sub(rf"\1 {replacement}", extinf_line, count=1)
-        else:
-            extinf_line = f"{extinf_line} {replacement}"
+    # Remove group-title attribute completely
+    extinf_line = GROUP_TITLE_ATTR_RE.sub("", extinf_line)
+    extinf_line = re.sub(r"[ \t]{2,}", " ", extinf_line).replace(" ,", ",").strip()
 
     return extinf_line, channel_id
 
