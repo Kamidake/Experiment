@@ -9,6 +9,10 @@ from xml.dom import minidom
 SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8").resolve()
 EPG_FILE = Path("epg.xml").resolve()
+USER_AGENT = (
+    "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 WebAppManager"
+)
 
 # Set True to filter + print stats without writing output.m3u8 or epg.xml
 DRY_RUN = False
@@ -62,10 +66,10 @@ SCHEDULE_STRIP_PATTERNS = [
 ]
 
 
-def fetch_text(url: str, timeout: int = 30) -> str:
+def fetch_text(url: str, timeout: int = 30, user_agent: str = USER_AGENT) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; PlaylistGenerator/1.0)"},
+        headers={"User-Agent": user_agent},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
