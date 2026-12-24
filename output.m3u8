@@ -1,32 +1,41 @@
 #EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz"
 #EXTINF:-1 tvg-id="live-1" tvg-name="TNA" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",TNA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/ppv2.m3u8
-#EXTINF:-1 tvg-id="live-2" tvg-name="San Antonio Spurs vs New York Knicks" tvg-logo="https://static.ppvservices.st/assets/thumb/3568f986a2da585dc2bfca033f8a1804-thumbnail.jpg"
-#EXTVLCOPT:http-referrer=https://roxiestreams.info/nba-streams-1
+#EXTINF:-1 tvg-id="live-2" tvg-name="San Antonio Spurs vs New York Knicks" tvg-logo="https://static.ppvservices.st/assets/thumb/3568f986a2da585dc2bfca033f8a1804-thumbnail.jpg",San Antonio Spurs vs New York Knicks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba.m3u8
 #EXTINF:-1 tvg-id="live-3" tvg-name="Miami Heat vs Boston Celtics" tvg-logo="https://static.ppvservices.st/assets/thumb/b3514e0d70758e30c2b8a6817c2c7bf7-thumbnail.jpg",Miami Heat vs Boston Celtics
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba2.m3u8
 #EXTINF:-1 tvg-id="live-4" tvg-name="Philadelphia 76ers vs Los Angeles Lakers" tvg-logo="https://static.ppvservices.st/assets/thumb/03f78f159e7bc1dcc0c99ea8b19e9719-thumbnail.jpg",Philadelphia 76ers vs Los Angeles Lakers
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba3.m3u8
 #EXTINF:-1 tvg-id="live-5" tvg-name="Oklahoma City Thunder vs Minnesota Timberwolves" tvg-logo="https://static.ppvservices.st/assets/thumb/56a3600b6ad7b8a0a77dc000beea72ad-thumbnail.jpg",Oklahoma City Thunder vs Minnesota Timberwolves
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba4.m3u8
 #EXTINF:-1 tvg-id="live-6" tvg-name="WWE Smackdown" tvg-logo="https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg",WWE Smackdown
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/wwe.m3u8
 #EXTINF:-1 tvg-id="live-7" tvg-name="Denver Nuggets vs Golden State Warriors" tvg-logo="https://static.ppvservices.st/assets/thumb/b76f52a95342bf4ddcc2b32a1e3246f2-thumbnail.jpg",Denver Nuggets vs Golden State Warriors
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba5.m3u8
 #EXTINF:-1 tvg-id="live-8" tvg-name="WWE RAW" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE RAW
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/wwe.m3u8
 #EXTINF:-1 tvg-id="live-9" tvg-name="WWE NXT" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE NXT
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/wwe.m3u8
 #EXTINF:-1 tvg-id="live-10" tvg-name="AEW" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",AEW
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/aew.m3u8
