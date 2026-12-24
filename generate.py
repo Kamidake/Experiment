@@ -16,8 +16,13 @@ USER_AGENT = (
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
 
-# Set True to inject #EXTVLCOPT:http-user-agent on kept entries
+# Optional request/player headers (leave None to omit)
+HTTP_REFERER: str | None = None
+HTTP_ORIGIN: str | None = None
+
+# Set True to inject #EXTVLCOPT:http-user-agent (and optional referer) on kept entries
 INJECT_VLC_UA_OPT = True
+INJECT_VLC_REFERER_OPT = True
 # Override the #EXTVLCOPT:http-user-agent value; leave None to use USER_AGENT
 VLC_USER_AGENT: str | None = None
 
@@ -47,6 +52,7 @@ EXTINF_PREFIX_RE = re.compile(r"^(#EXTINF:[^,\s]*)")
 CHANNEL_NAME_RE = re.compile(r",(.*)$")
 XML_INVALID_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 VLC_UA_OPT_RE = re.compile(r"^#EXTVLCOPT:http-user-agent=", re.IGNORECASE)
+VLC_REFERER_OPT_RE = re.compile(r"^#EXTVLCOPT:http-referrer=", re.IGNORECASE)
 
 SCHEDULE_STRIP_PATTERNS = [
     re.compile(
@@ -74,12 +80,21 @@ SCHEDULE_STRIP_PATTERNS = [
 ]
 
 
-def fetch_text(url: str, timeout: int = 30, user_agent: str | None = None) -> str:
+def fetch_text(
+    url: str,
+    timeout: int = 30,
+    user_agent: str | None = None,
+    referer: str | None = None,
+    origin: str | None = None,
+) -> str:
     effective_ua = (user_agent or "").strip() or USER_AGENT
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": effective_ua},
-    )
+    headers = {"User-Agent": effective_ua}
+    if referer and referer.strip():
+        headers["Referer"] = referer.strip()
+    if origin and origin.strip():
+        headers["Origin"] = origin.strip()
+
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read().decode("utf-8", errors="replace")
@@ -168,7 +183,10 @@ def transform_extinf(extinf_line: str, tvg_number: int) -> tuple[str, str]:
         extinf_line = f"{prefix},{cleaned_display}"
 
     extinf_line = GROUP_TITLE_ATTR_RE.sub("", extinf_line)
-    extinf_line = re.sub(r"[ \t]{2,}", " ", extinf_line).replace(" ,", ",").strip()
+    extinf_line = re.sub(r"[ \t]{2,}", " ", extinf_line).strip()
+    if "," in extinf_line:
+        prefix, display_name = extinf_line.split(",", 1)
+        extinf_line = f"{prefix.rstrip()},{display_name.lstrip()}"
 
     return extinf_line, channel_id
 
@@ -223,7 +241,13 @@ def build_xmltv(channels: list[dict]) -> str:
 
 
 def main() -> None:
-    raw_text = fetch_text(SOURCE_URL, timeout=30, user_agent=FETCH_USER_AGENT)
+    raw_text = fetch_text(
+        SOURCE_URL,
+        timeout=30,
+        user_agent=FETCH_USER_AGENT,
+        referer=HTTP_REFERER,
+        origin=HTTP_ORIGIN,
+    )
     header, entries = parse_entries(raw_text)
 
     if "#EXTINF" not in raw_text:
@@ -244,16 +268,23 @@ def main() -> None:
     channels: list[dict] = []
     kept = 0
     vlc_ua = (VLC_USER_AGENT or "").strip() or USER_AGENT
+    referer_val = (HTTP_REFERER or "").strip()
 
     for meta_lines, stream_url in filtered_entries:
         extinf = meta_lines[0]
-        extras = [line for line in meta_lines[1:] if not VLC_UA_OPT_RE.match(line)]
+        extras = [
+            line
+            for line in meta_lines[1:]
+            if not VLC_UA_OPT_RE.match(line) and not VLC_REFERER_OPT_RE.match(line)
+        ]
 
         tvg_number = TVG_ID_START + kept
         updated_extinf, channel_id = transform_extinf(extinf, tvg_number)
         out_lines.append(updated_extinf)
         if INJECT_VLC_UA_OPT:
             extras.append(f"#EXTVLCOPT:http-user-agent={vlc_ua}")
+        if INJECT_VLC_REFERER_OPT and referer_val:
+            extras.append(f"#EXTVLCOPT:http-referrer={referer_val}")
         out_lines.extend(extras)
         out_lines.append(stream_url)
 
