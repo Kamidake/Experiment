@@ -57,6 +57,8 @@ CHANNEL_NAME_RE = re.compile(r",(.*)$")
 XML_INVALID_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 VLC_UA_OPT_RE = re.compile(r"^#EXTVLCOPT:http-user-agent=", re.IGNORECASE)
 VLC_REFERER_OPT_RE = re.compile(r"^#EXTVLCOPT:http-referrer=", re.IGNORECASE)
+VLC_ORIGIN_OPT_RE = re.compile(r"^#EXTVLCOPT:http-origin=", re.IGNORECASE)
+URL_ORIGIN_SUFFIX_RE = re.compile(r"\|(?:http-)?origin=[^|]*", re.IGNORECASE)
 
 SCHEDULE_STRIP_PATTERNS = [
     re.compile(
@@ -206,6 +208,11 @@ def transform_extinf(extinf_line: str, tvg_number: int) -> tuple[str, str]:
     return extinf_line, channel_id
 
 
+def sanitize_stream_url(stream_url: str) -> str:
+    cleaned = URL_ORIGIN_SUFFIX_RE.sub("", stream_url)
+    return cleaned.rstrip("|")
+
+
 def format_xmltv_time(dt: datetime) -> str:
     return dt.strftime("%Y%m%d%H%M%S +0000")
 
@@ -293,7 +300,9 @@ def main() -> None:
         extras = [
             line
             for line in meta_lines[1:]
-            if not VLC_UA_OPT_RE.match(line) and not VLC_REFERER_OPT_RE.match(line)
+            if not VLC_UA_OPT_RE.match(line)
+            and not VLC_REFERER_OPT_RE.match(line)
+            and not VLC_ORIGIN_OPT_RE.match(line)
         ]
 
         tvg_number = TVG_ID_START + kept
@@ -304,7 +313,7 @@ def main() -> None:
         if INJECT_VLC_REFERER_OPT and referer_val:
             extras.append(f"#EXTVLCOPT:http-referrer={referer_val}")
         out_lines.extend(extras)
-        out_lines.append(stream_url)
+        out_lines.append(sanitize_stream_url(stream_url))
 
         channel_name = extract_channel_name(updated_extinf, channel_id)
         channels.append(
