@@ -13,6 +13,8 @@ USER_AGENT = (
     "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 WebAppManager"
 )
+# Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
+FETCH_USER_AGENT: str | None = None
 
 # Set True to filter + print stats without writing output.m3u8 or epg.xml
 DRY_RUN = False
@@ -66,10 +68,11 @@ SCHEDULE_STRIP_PATTERNS = [
 ]
 
 
-def fetch_text(url: str, timeout: int = 30, user_agent: str = USER_AGENT) -> str:
+def fetch_text(url: str, timeout: int = 30, user_agent: str | None = None) -> str:
+    effective_ua = (user_agent or "").strip() or USER_AGENT
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": user_agent},
+        headers={"User-Agent": effective_ua},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -214,7 +217,7 @@ def build_xmltv(channels: list[dict]) -> str:
 
 
 def main() -> None:
-    raw_text = fetch_text(SOURCE_URL, timeout=30)
+    raw_text = fetch_text(SOURCE_URL, timeout=30, user_agent=FETCH_USER_AGENT)
     header, entries = parse_entries(raw_text)
 
     if "#EXTINF" not in raw_text:
