@@ -1,4 +1,5 @@
 import re
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -18,6 +19,10 @@ FETCH_USER_AGENT: str | None = None
 # Optional request/player headers (leave None to omit)
 HTTP_REFERER: str | None = None
 HTTP_ORIGIN: str | None = None
+
+# Retry settings for transient SOURCE_URL fetch failures
+FETCH_RETRIES = 3
+FETCH_RETRY_DELAY_SECONDS = 3
 
 # Set True to inject #EXTVLCOPT:http-user-agent (and optional referer) on kept entries
 INJECT_VLC_UA_OPT = True
@@ -85,6 +90,8 @@ def fetch_text(
     user_agent: str | None = None,
     referer: str | None = None,
     origin: str | None = None,
+    retries: int = FETCH_RETRIES,
+    retry_delay: float = FETCH_RETRY_DELAY_SECONDS,
 ) -> str:
     effective_ua = (user_agent or "").strip() or USER_AGENT
     headers = {"User-Agent": effective_ua}
@@ -93,12 +100,24 @@ def fetch_text(
     if origin and origin.strip():
         headers["Origin"] = origin.strip()
 
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", errors="replace")
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Failed to fetch {url}: {exc}") from exc
+    last_exc: Exception | None = None
+    attempts = max(1, retries)
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt < attempts:
+                sleep_for = retry_delay * attempt
+                print(
+                    f"Warning: fetch attempt {attempt}/{attempts} failed ({exc}); "
+                    f"retrying in {sleep_for:.1f}s..."
+                )
+                time.sleep(sleep_for)
+
+    raise RuntimeError(f"Failed to fetch {url} after {attempts} attempts: {last_exc}") from last_exc
 
 
 def parse_entries(m3u_text: str):
@@ -258,6 +277,10 @@ def main() -> None:
         if matches_filters(meta_lines[0], meta_lines[1:], stream_url)
     ]
     print(f"Filter summary: {len(filtered_entries)}/{len(entries)} entries matched filters.")
+
+    if not filtered_entries:
+        print("Warning: no entries matched filters; skipping output overwrite.")
+        return
 
     if DRY_RUN:
         print(f"Dry run complete: {len(filtered_entries)} entries would be written.")
