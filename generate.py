@@ -17,18 +17,20 @@ USER_AGENT = (
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
 
-# Optional request/player header (leave None to omit)
+# Optional request header when fetching SOURCE_URL (leave None to omit)
 HTTP_REFERER: str | None = None
 
 # Retry settings for transient SOURCE_URL fetch failures
 FETCH_RETRIES = 3
 FETCH_RETRY_DELAY_SECONDS = 3
 
-# Set True to inject #EXTVLCOPT:http-user-agent (and optional referer) on kept entries
+# Set True to inject #EXTVLCOPT:http-user-agent and #EXTVLCOPT:http-referrer on kept entries
 INJECT_VLC_UA_OPT = True
 INJECT_VLC_REFERER_OPT = True
 # Override the #EXTVLCOPT:http-user-agent value; leave None to use USER_AGENT
 VLC_USER_AGENT: str | None = None
+# Value for #EXTVLCOPT:http-referrer on generated M3U8; falls back to HTTP_REFERER if None
+VLC_HTTP_REFERRER: str | None = "https://ppv.to/"
 
 # Set True to filter + print stats without writing output.m3u8 or epg.xml
 DRY_RUN = False
@@ -293,7 +295,9 @@ def main() -> None:
     channels: list[dict] = []
     kept = 0
     vlc_ua = (VLC_USER_AGENT or "").strip() or USER_AGENT
-    referer_val = (HTTP_REFERER or "").strip()
+    referer_val = (
+        VLC_HTTP_REFERRER if VLC_HTTP_REFERRER is not None else HTTP_REFERER or ""
+    ).strip()
 
     for meta_lines, stream_url in filtered_entries:
         extinf = meta_lines[0]
