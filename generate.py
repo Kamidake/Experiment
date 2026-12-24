@@ -19,7 +19,7 @@ FETCH_USER_AGENT: str | None = None
 # Set True to inject #EXTVLCOPT:http-user-agent on kept entries
 INJECT_VLC_UA_OPT = True
 # Override the #EXTVLCOPT:http-user-agent value; leave None to use USER_AGENT
-VLC_USER_AGENT: str | None = "VLC/3.0.21 LibVLC/3.0.21"
+VLC_USER_AGENT: str | None = None
 
 # Set True to filter + print stats without writing output.m3u8 or epg.xml
 DRY_RUN = False
