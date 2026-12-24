@@ -1,7 +1,3 @@
-Here’s the updated probe script with:
- * UA deduplication by value (preserving the first label while keeping the full list of unique candidates).
- * Per-future timeout guard via as_completed(..., timeout=...) so one hung socket can’t stall the entire run.
- * No-Range segment fallback inside HLS checks (reduces false SEG_FAIL / 416 noise on CDNs that reject byte ranges on segments).
 import collections
 import concurrent.futures
 import re
@@ -33,6 +29,14 @@ RAW_USER_AGENTS: list[tuple[str, str]] = [
     ("curl", "curl/8.10.1"),
     ("LivePlaylist", "Mozilla/5.0 (compatible; LivePlaylist/1.0)"),
     (
+        "Googlebot",
+        "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    ),
+    (
+        "Bingbot",
+        "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    ),
+    (
         "ChromeWin",
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     ),
@@ -54,7 +58,7 @@ RAW_USER_AGENTS: list[tuple[str, str]] = [
     ),
     (
         "ChromeMac_159",
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
     ),
     (
         "FirefoxMac_145",
@@ -171,6 +175,44 @@ def build_stream_header_profiles(stream_url: str) -> list[tuple[str, str | None,
     return profiles
 
 
+def _extract_uris(m3u8_body: str) -> list[str]:
+    return [
+        line.strip()
+        for line in m3u8_body.splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+
+
+def _fetch_variant_playlist(
+    variant_url: str,
+    ua_value: str,
+    referer: str | None,
+    origin: str | None,
+) -> tuple[bool, str, str]:
+    headers = {"User-Agent": ua_value, "Accept": "*/*"}
+    if referer:
+        headers["Referer"] = referer
+    if origin:
+        headers["Origin"] = origin
+
+    req = urllib.request.Request(variant_url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+            status = getattr(resp, "status", None) or resp.getcode()
+            final_url = resp.geturl() or variant_url
+            body = resp.read(65536).decode("utf-8", errors="ignore")
+            if status is not None and status >= 400:
+                return False, "", f"var={status}"
+            uris = _extract_uris(body)
+            if not uris:
+                return False, "", f"var={status}:empty"
+            return True, urllib.parse.urljoin(final_url, uris[0]), f"var={status}"
+    except urllib.error.HTTPError as exc:
+        return False, "", f"var={exc.code}"
+    except Exception as exc:
+        return False, "", f"var={type(exc).__name__}"
+
+
 def _probe_segment(
     seg_url: str,
     ua_value: str,
@@ -237,18 +279,26 @@ def probe_one(
                 return ua_name, profile_label, "HTML_BLOCK", f"{status}"
 
             if "#EXTM3U" in body or "mpegurl" in ctype or final_url.lower().endswith(".m3u8"):
-                uris = [
-                    line.strip()
-                    for line in body.splitlines()
-                    if line.strip() and not line.strip().startswith("#")
-                ]
+                uris = _extract_uris(body)
                 if not uris:
                     return ua_name, profile_label, "EMPTY_M3U8", f"{status}"
-                seg_url = urllib.parse.urljoin(final_url, uris[0])
+
+                candidate_url = urllib.parse.urljoin(final_url, uris[0])
+                var_detail = ""
+                if "#EXT-X-STREAM-INF" in body or candidate_url.lower().split("?", 1)[0].endswith(".m3u8"):
+                    ok_var, seg_url, var_detail = _fetch_variant_playlist(
+                        candidate_url, ua_value, referer, origin
+                    )
+                    if not ok_var:
+                        return ua_name, profile_label, "VAR_FAIL", f"{status}->{var_detail}"
+                else:
+                    seg_url = candidate_url
+
                 ok, seg_detail = _probe_segment(seg_url, ua_value, referer, origin)
+                prefix = f"{status}->{var_detail}->" if var_detail else f"{status}->"
                 if ok:
-                    return ua_name, profile_label, "OK_HLS", f"{status}->{seg_detail}"
-                return ua_name, profile_label, "SEG_FAIL", f"{status}->{seg_detail}"
+                    return ua_name, profile_label, "OK_HLS", f"{prefix}{seg_detail}"
+                return ua_name, profile_label, "SEG_FAIL", f"{prefix}{seg_detail}"
 
             if status is not None and status < 400:
                 return ua_name, profile_label, "OK_DIRECT", f"{status}"
@@ -271,13 +321,15 @@ def main() -> None:
     profile_totals = collections.Counter()
     combo_wins = collections.Counter()
     reasons = collections.Counter()
-    per_stream_ok: dict[str, list[str]] = collections.defaultdict(list)
+    per_stream_ok: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
 
-    future_to_meta: dict[concurrent.futures.Future, tuple[str, str, str]] = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    future_to_meta: dict[concurrent.futures.Future, tuple[tuple[str, str], str, str]] = {}
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS)
+    timed_out = False
+    try:
         for name, url in streams:
             profiles = build_stream_header_profiles(url)
-            stream_key = f"{name} | {url[:60]}"
+            stream_key = (name, url)
             for ua_name, ua_val in ua_pool:
                 for p_label, ref, orig in profiles:
                     fut = pool.submit(probe_one, ua_name, ua_val, p_label, ref, orig, url)
@@ -285,7 +337,7 @@ def main() -> None:
 
         print(f"Running {len(future_to_meta)} header/UA probes across {len(streams)} streams...\n")
 
-        completed = set()
+        completed: set[concurrent.futures.Future] = set()
         try:
             for fut in concurrent.futures.as_completed(future_to_meta, timeout=FUTURE_WAIT_SECONDS):
                 completed.add(fut)
@@ -305,6 +357,7 @@ def main() -> None:
                 else:
                     reasons[f"{ua_name}/{p_label}:{state}({detail})"] += 1
         except TimeoutError:
+            timed_out = True
             pending = len(future_to_meta) - len(completed)
             print(f"Warning: timed out waiting on {pending} hung probes after {FUTURE_WAIT_SECONDS}s.")
             for fut, (stream_key, ua_name, p_label) in future_to_meta.items():
@@ -312,6 +365,8 @@ def main() -> None:
                     ua_totals[ua_name] += 1
                     profile_totals[p_label] += 1
                     reasons[f"{ua_name}/{p_label}:TIMEOUT(guard)"] += 1
+    finally:
+        pool.shutdown(wait=not timed_out, cancel_futures=True)
 
     print("=== User-Agent Leaderboard ===")
     for ua_name, _ in ua_pool:
@@ -330,12 +385,13 @@ def main() -> None:
         print(f"  {v:3d}x {k}")
 
     print("\n=== Sample Stream Results ===")
-    for key in list(per_stream_ok.keys())[:8] or [f"{n} | {u[:60]}" for n, u in streams[:8]]:
+    sample_keys = list(per_stream_ok.keys())[:8] or streams[:8]
+    for key in sample_keys:
+        name, url = key
         ok_list = per_stream_ok.get(key, [])
         sample_ok = ", ".join(ok_list[:4]) + ("..." if len(ok_list) > 4 else "")
-        print(f"{key} -> OK: {sample_ok or 'NONE'}")
+        print(f"{name} | {url[:60]} -> OK: {sample_ok or 'NONE'}")
 
 
 if __name__ == "__main__":
     main()
-
