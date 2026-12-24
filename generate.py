@@ -12,6 +12,10 @@ SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8").resolve()
 EPG_FILE = Path("epg.xml").resolve()
 
+# Set True to filter + probe + print stats without writing output.m3u8 or epg.xml
+DRY_RUN = False
+LOG_FAILED_PROBES = True
+
 # Customize your filters (case-insensitive).
 # Leave INCLUDE_KEYWORDS empty to keep everything not excluded.
 INCLUDE_KEYWORDS: list[str] = ["nba", "ufc", "boxing", "wwe", "aew", "tna"]
@@ -26,7 +30,7 @@ STRIP_DISPLAY_NAME_SCHEDULE = True
 # Stream liveness / playability check settings
 CHECK_STREAMS = True
 STREAM_TIMEOUT_SECONDS = 8
-STREAM_CHECK_WORKERS = 12
+STREAM_CHECK_WORKERS = 8
 MAX_PLAYLIST_BYTES = 2 * 1024 * 1024  # 2 MB cap when inspecting nested M3U8 manifests
 
 # Set True to inject #EXTVLCOPT lines when a non-default UA or Referer passes the probe
@@ -36,32 +40,20 @@ INJECT_VLC_REFERER_OPT = True
 USER_AGENT_CANDIDATES: list[str] = [
     # IPTV & media engines
     "IPTVSmartersPro",
-    "VLC/3.0.20 LibVLC/3.0.20",
+    "VLC/3.0.21 LibVLC/3.0.21",
     "TiviMate/4.7.0",
-    "ExoPlayerLib/2.19.1 (Linux; Android 13)",
-    "Lavf/60.16.100",
+    "ExoPlayerLib/2.19.1 (Linux; Android 14)",
+    "Lavf/61.1.100",
     "GSE/7.6",
+    "curl/8.10.1",
     # Desktop browsers
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0",
     # Mobile & TV clients
     "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1","Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 WebAppManager",
-Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36',
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.4402.55',
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:145.0) Gecko/20100101 Firefox/145.0',
-    'Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0',
-    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/160.0.8195.43 Mobile/15E148 Safari/604.1',
-    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1',
-    'VLC/3.0.21 LibVLC/3.0.21',
-    'Lavf/61.1.100',
-    'ExoPlayerLib/2.19.1 (Linux; Android 14) ExoPlayerLib/2.19.1',
-    'curl/8.10.1',
-    'Mozilla/5.0 (compatible; LivePlaylist/1.0)',
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 WebAppManager",
 ]
 
 # Static Referer/Origin profiles (tuple: referer_or_None, origin_or_None)
@@ -87,29 +79,24 @@ CHANNEL_NAME_RE = re.compile(r",(.*)$")
 XML_INVALID_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 SCHEDULE_STRIP_PATTERNS = [
-    # Parenthesized or bracketed date/time blocks: (Dec 24 8:00 PM), [2026-12-24]
     re.compile(
         r"\s*[\(\[][^)\]]*(?:\d{1,2}[:/.-]\d{1,2}|[A-Za-z]{3,9}\s+\d{1,2})[^)\]]*[\)\]]"
     ),
-    # ISO / YYYY-MM-DD with optional time and TZ
     re.compile(
         r"\s*[@|/-]?\s*\b\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?"
         r"(?:\s*(?:AM|PM|UTC|GMT|PHT|PST|EST))?\b",
         re.IGNORECASE,
     ),
-    # Numeric dates with year: MM/DD/YYYY or DD/MM/YYYY
     re.compile(
         r"\s*[@|/-]?\s*\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)?\b",
         re.IGNORECASE,
     ),
-    # Named month + day (+ optional year / @ / time / TZ): Dec 24, Dec 24 @ 8:00 PM, Dec 24, 2026
     re.compile(
         r"\s*[@|/-]?\s*\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+"
         r"\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{2,4})?"
         r"(?:\s*[@T\s-]?\s*\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|UTC|GMT|PHT|PST|EST)?)?\b",
         re.IGNORECASE,
     ),
-    # Standalone times / TZ suffixes
     re.compile(
         r"\s*[@|/-]?\s*\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|UTC|GMT|PHT|PST|EST)\b",
         re.IGNORECASE,
@@ -120,9 +107,7 @@ SCHEDULE_STRIP_PATTERNS = [
 def fetch_text(url: str, timeout: int = 30) -> str:
     req = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (compatible; PlaylistGenerator/1.0)",
-        },
+        headers={"User-Agent": "Mozilla/5.0 (compatible; PlaylistGenerator/1.0)"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -151,24 +136,60 @@ def build_stream_header_profiles(stream_url: str) -> list[tuple[str | None, str 
         ref = ref_tpl.format(scheme=scheme, host=host) if ref_tpl else None
         orig = orig_tpl.format(scheme=scheme, host=host) if orig_tpl else None
         key = (ref, orig)
-        if key in seen:
-            continue
-        seen.add(key)
-        profiles.append((ref, orig))
+        if key not in seen:
+            seen.add(key)
+            profiles.append((ref, orig))
 
     return profiles
+
+
+def _probe_segment(
+    seg_url: str, ua: str, referer: str | None, origin: str | None, timeout: int
+) -> tuple[bool, str]:
+    headers = {"User-Agent": ua, "Accept": "*/*"}
+    if referer:
+        headers["Referer"] = referer
+    if origin:
+        headers["Origin"] = origin
+
+    last_reason = "unknown error"
+    for use_range in (True, False):
+        req_headers = dict(headers)
+        if use_range:
+            req_headers["Range"] = "bytes=0-4095"
+        req = urllib.request.Request(seg_url, headers=req_headers, method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", None) or resp.getcode()
+                if status is not None and status < 400:
+                    return True, "ok"
+                last_reason = f"segment HTTP {status}"
+        except urllib.error.HTTPError as exc:
+            if exc.code == 416:
+                return True, "ok (416 range)"
+            last_reason = f"segment HTTP {exc.code}"
+            if exc.code in (400, 403, 405, 416) and use_range:
+                continue
+            return False, last_reason
+        except Exception as exc:
+            last_reason = f"segment error: {exc.__class__.__name__}"
+            if use_range:
+                continue
+            return False, last_reason
+    return False, last_reason
 
 
 def probe_stream_headers(
     url: str,
     user_agents: list[str] = USER_AGENT_CANDIDATES,
     timeout: int = STREAM_TIMEOUT_SECONDS,
-) -> tuple[str, str | None, str | None] | None:
-    """Returns (ua, referer, origin) that makes the stream look playable, or None."""
+) -> tuple[tuple[str, str | None, str | None] | None, str]:
+    """Returns ((ua, referer, origin), reason) where match is None on failure."""
     if not url.startswith(("http://", "https://")):
-        return None
+        return None, "non-http(s) scheme"
 
     header_profiles = build_stream_header_profiles(url)
+    last_reason = "no profile matched"
 
     for referer, origin in header_profiles:
         for ua in user_agents:
@@ -187,6 +208,7 @@ def probe_stream_headers(
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     status = getattr(resp, "status", None) or resp.getcode()
                     if status is None or status >= 400:
+                        last_reason = f"HTTP {status}"
                         continue
 
                     content_type = (resp.headers.get("Content-Type") or "").lower()
@@ -194,14 +216,13 @@ def probe_stream_headers(
                     sample = resp.read(MAX_PLAYLIST_BYTES)
                     text_preview = sample.decode("utf-8", errors="ignore")
 
-                    # Reject HTML error pages masquerading as streams
                     lowered = text_preview.lstrip().lower()
                     if "html" in content_type and (
                         lowered.startswith("<!doctype html") or lowered.startswith("<html")
                     ):
+                        last_reason = "HTML error page"
                         continue
 
-                    # If HLS manifest, verify first variant/segment is also reachable with same headers
                     if (
                         "#EXTM3U" in text_preview
                         or "mpegurl" in content_type
@@ -213,37 +234,28 @@ def probe_stream_headers(
                             if line.strip() and not line.strip().startswith("#")
                         ]
                         if not seg_uris:
+                            last_reason = "empty M3U8 manifest"
                             continue
                         seg_url = _resolve_manifest_url(final_url, seg_uris[0])
-                        seg_headers = {"User-Agent": ua, "Range": "bytes=0-4095"}
-                        if referer:
-                            seg_headers["Referer"] = referer
-                        if origin:
-                            seg_headers["Origin"] = origin
-                        seg_req = urllib.request.Request(seg_url, headers=seg_headers)
-                        try:
-                            with urllib.request.urlopen(seg_req, timeout=timeout) as seg_resp:
-                                seg_status = (
-                                    getattr(seg_resp, "status", None) or seg_resp.getcode()
-                                )
-                                if seg_status is None or seg_status >= 400:
-                                    continue
-                        except Exception:
+                        ok, seg_reason = _probe_segment(seg_url, ua, referer, origin, timeout)
+                        if not ok:
+                            last_reason = seg_reason
                             continue
 
-                    return (ua, referer, origin)
+                    return (ua, referer, origin), "ok"
             except urllib.error.HTTPError as exc:
                 if exc.code == 416:
-                    return (ua, referer, origin)
+                    return (ua, referer, origin), "ok (416 range)"
+                last_reason = f"HTTP {exc.code}"
                 continue
-            except Exception:
+            except Exception as exc:
+                last_reason = f"{exc.__class__.__name__}"
                 continue
 
-    return None
+    return None, last_reason
 
 
 def parse_entries(m3u_text: str):
-    """Extracts optional #EXTM3U header and groups (#EXTINF + extra tags, url)."""
     lines = [line.strip() for line in m3u_text.splitlines() if line.strip()]
     header = "#EXTM3U"
     entries = []
@@ -313,19 +325,16 @@ def transform_extinf(extinf_line: str, tvg_number: int) -> tuple[str, str]:
     else:
         extinf_line = f"{extinf_line} {id_attr}"
 
-    # Strip date/time schedules from tvg-name while keeping the channel/event label
     name_match = TVG_NAME_RE.search(extinf_line)
     if name_match:
         cleaned_tvg_name = strip_schedule_from_name(name_match.group(2)).replace('"', "'")
         extinf_line = TVG_NAME_RE.sub(f'tvg-name="{cleaned_tvg_name}"', extinf_line, count=1)
 
-    # Optionally strip date/time schedules from the display name after the comma
     if STRIP_DISPLAY_NAME_SCHEDULE and "," in extinf_line:
         prefix, display_name = extinf_line.split(",", 1)
         cleaned_display = strip_schedule_from_name(display_name)
         extinf_line = f"{prefix},{cleaned_display}"
 
-    # Remove group-title attribute completely
     extinf_line = GROUP_TITLE_ATTR_RE.sub("", extinf_line)
     extinf_line = re.sub(r"[ \t]{2,}", " ", extinf_line).replace(" ,", ",").strip()
 
@@ -372,7 +381,10 @@ def build_xmltv(channels: list[dict]) -> str:
 
     raw_xml = ET.tostring(tv, encoding="utf-8")
     try:
-        return minidom.parseString(raw_xml).toprettyxml(indent="  ")
+        parsed = minidom.parseString(raw_xml)
+        pretty = parsed.toprettyxml(indent="  ")
+        lines = [line for line in pretty.splitlines() if line.strip()]
+        return "\n".join(lines) + "\n"
     except Exception as exc:
         print(f"Warning: pretty-print failed ({exc}); writing raw XML instead.")
         return raw_xml.decode("utf-8", errors="replace")
@@ -390,6 +402,7 @@ def main() -> None:
         for meta_lines, stream_url in entries
         if matches_filters(meta_lines[0], meta_lines[1:], stream_url)
     ]
+    print(f"Filter summary: {len(filtered_entries)}/{len(entries)} entries matched filters.")
 
     playable_items: list[tuple[list[str], str, tuple[str, str | None, str | None] | None]] = []
 
@@ -398,17 +411,30 @@ def main() -> None:
         with concurrent.futures.ThreadPoolExecutor(max_workers=STREAM_CHECK_WORKERS) as pool:
             probe_results = list(pool.map(probe_stream_headers, urls))
 
-        for (meta_lines, stream_url), match in zip(filtered_entries, probe_results):
+        fail_reasons: dict[str, int] = {}
+        for (meta_lines, stream_url), (match, reason) in zip(filtered_entries, probe_results):
             if match is not None:
                 playable_items.append((meta_lines, stream_url, match))
+            else:
+                fail_reasons[reason] = fail_reasons.get(reason, 0) + 1
+                if LOG_FAILED_PROBES:
+                    name = extract_channel_name(meta_lines[0], "unnamed")
+                    print(f"  [DROP] {name} -> {reason} ({stream_url})")
 
         dropped_dead = len(filtered_entries) - len(playable_items)
         print(
             f"Stream check: {len(playable_items)} playable, "
             f"{dropped_dead} removed (dead/unreachable across all UA & header profiles)."
         )
+        if fail_reasons:
+            summary = ", ".join(f"{k}: {v}" for k, v in sorted(fail_reasons.items(), key=lambda x: -x[1]))
+            print(f"Failure breakdown: {summary}")
     else:
         playable_items = [(meta, url, None) for meta, url in filtered_entries]
+
+    if DRY_RUN:
+        print(f"Dry run complete: {len(playable_items)} entries would be written.")
+        return
 
     out_lines = [header]
     channels: list[dict] = []
