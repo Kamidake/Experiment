@@ -16,6 +16,11 @@ USER_AGENT = (
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
 
+# Set True to inject #EXTVLCOPT:http-user-agent on kept entries
+INJECT_VLC_UA_OPT = True
+# Override the #EXTVLCOPT:http-user-agent value; leave None to use USER_AGENT
+VLC_USER_AGENT: str | None = "VLC/3.0.21 LibVLC/3.0.21"
+
 # Set True to filter + print stats without writing output.m3u8 or epg.xml
 DRY_RUN = False
 
@@ -41,6 +46,7 @@ TVG_NAME_RE = re.compile(r"""tvg-name=(["'])(.*?)\1""", re.IGNORECASE)
 EXTINF_PREFIX_RE = re.compile(r"^(#EXTINF:[^,\s]*)")
 CHANNEL_NAME_RE = re.compile(r",(.*)$")
 XML_INVALID_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+VLC_UA_OPT_RE = re.compile(r"^#EXTVLCOPT:http-user-agent=", re.IGNORECASE)
 
 SCHEDULE_STRIP_PATTERNS = [
     re.compile(
@@ -237,14 +243,17 @@ def main() -> None:
     out_lines = [header]
     channels: list[dict] = []
     kept = 0
+    vlc_ua = (VLC_USER_AGENT or "").strip() or USER_AGENT
 
     for meta_lines, stream_url in filtered_entries:
         extinf = meta_lines[0]
-        extras = list(meta_lines[1:])
+        extras = [line for line in meta_lines[1:] if not VLC_UA_OPT_RE.match(line)]
 
         tvg_number = TVG_ID_START + kept
         updated_extinf, channel_id = transform_extinf(extinf, tvg_number)
         out_lines.append(updated_extinf)
+        if INJECT_VLC_UA_OPT:
+            extras.append(f"#EXTVLCOPT:http-user-agent={vlc_ua}")
         out_lines.extend(extras)
         out_lines.append(stream_url)
 
