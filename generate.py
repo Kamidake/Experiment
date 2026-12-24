@@ -9,7 +9,7 @@ from xml.dom import minidom
 SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8").resolve()
 EPG_FILE = Path("epg.xml").resolve()
-USER_AGENT = "ExoPlayerLib/2.19.1 (Linux; Android 14) ExoPlayerLib/2.19.1"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
 
@@ -47,7 +47,7 @@ VLC_UA_OPT_RE = re.compile(r"^#EXTVLCOPT:http-user-agent=", re.IGNORECASE)
 
 SCHEDULE_STRIP_PATTERNS = [
     re.compile(
-        r"\s*[\(\[][^)\]]*(?:\d{1,2}[:/.-]\d{1,2}|[A-Za-z]{3,9}\s+\d{1,2})[^)\]]*[\)\]]"
+        r"\s*[\(\[][^)\]]*(?:\d{1,2}[:/.-]\d{1,2}\vert{}[A-Za-z]{3,9}\s+\d{1,2})[^)\]]*[\)\]]"
     ),
     re.compile(
         r"\s*[@|/-]?\s*\b\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?"
@@ -200,80 +200,4 @@ def build_xmltv(channels: list[dict]) -> str:
                 {
                     "start": format_xmltv_time(start),
                     "stop": format_xmltv_time(stop),
-                    "channel": ch_id,
-                },
-            )
-            title = ET.SubElement(prog, "title", {"lang": "en"})
-            title.text = f"{ch_name} (Live Feed)"
-            desc = ET.SubElement(prog, "desc", {"lang": "en"})
-            desc.text = f"Placeholder EPG entry for {ch_id}."
-
-    raw_xml = ET.tostring(tv, encoding="utf-8")
-    try:
-        parsed = minidom.parseString(raw_xml)
-        pretty = parsed.toprettyxml(indent="  ")
-        lines = [line for line in pretty.splitlines() if line.strip()]
-        return "\n".join(lines) + "\n"
-    except Exception as exc:
-        print(f"Warning: pretty-print failed ({exc}); writing raw XML instead.")
-        return raw_xml.decode("utf-8", errors="replace")
-
-
-def main() -> None:
-    raw_text = fetch_text(SOURCE_URL, timeout=30, user_agent=FETCH_USER_AGENT)
-    header, entries = parse_entries(raw_text)
-
-    if "#EXTINF" not in raw_text:
-        print("Warning: source response did not contain any #EXTINF lines.")
-
-    filtered_entries = [
-        (meta_lines, stream_url)
-        for meta_lines, stream_url in entries
-        if matches_filters(meta_lines[0], meta_lines[1:], stream_url)
-    ]
-    print(f"Filter summary: {len(filtered_entries)}/{len(entries)} entries matched filters.")
-
-    if DRY_RUN:
-        print(f"Dry run complete: {len(filtered_entries)} entries would be written.")
-        return
-
-    out_lines = [header]
-    channels: list[dict] = []
-    kept = 0
-    vlc_ua = (VLC_USER_AGENT or "").strip() or USER_AGENT
-
-    for meta_lines, stream_url in filtered_entries:
-        extinf = meta_lines[0]
-        extras = [line for line in meta_lines[1:] if not VLC_UA_OPT_RE.match(line)]
-
-        tvg_number = TVG_ID_START + kept
-        updated_extinf, channel_id = transform_extinf(extinf, tvg_number)
-        out_lines.append(updated_extinf)
-        if INJECT_VLC_UA_OPT:
-            extras.append(f"#EXTVLCOPT:http-user-agent={vlc_ua}")
-        out_lines.extend(extras)
-        out_lines.append(stream_url)
-
-        channel_name = extract_channel_name(updated_extinf, channel_id)
-        channels.append(
-            {
-                "id": channel_id,
-                "name": channel_name,
-                "logo": extract_logo(updated_extinf),
-            }
-        )
-        kept += 1
-
-    OUTPUT_FILE.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-
-    try:
-        xml_content = build_xmltv(channels)
-        EPG_FILE.write_text(xml_content, encoding="utf-8")
-    except Exception as exc:
-        raise RuntimeError(f"Failed to write EPG to {EPG_FILE}: {exc}") from exc
-
-    print(f"Saved {kept}/{len(entries)} entries to {OUTPUT_FILE} and EPG to {EPG_FILE}")
-
-
-if __name__ == "__main__":
-    main()
+                    "channel": ch
