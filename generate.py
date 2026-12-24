@@ -9,10 +9,7 @@ from xml.dom import minidom
 SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8").resolve()
 EPG_FILE = Path("epg.xml").resolve()
-USER_AGENT = (
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) "
-    "AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/160.0.8195.43 Mobile/15E148 Safari/604.1"
-)
+USER_AGENT = "ExoPlayerLib/2.19.1 (Linux; Android 14) ExoPlayerLib/2.19.1"
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
 
