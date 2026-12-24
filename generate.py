@@ -10,8 +10,8 @@ SOURCE_URL = "https://ppv.atone77721.workers.dev/SportsWebcast.m3u8"
 OUTPUT_FILE = Path("output.m3u8").resolve()
 EPG_FILE = Path("epg.xml").resolve()
 USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) "
+    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1"
 )
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
