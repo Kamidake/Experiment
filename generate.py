@@ -17,9 +17,8 @@ USER_AGENT = (
 # Set to a non-empty string to override USER_AGENT when fetching SOURCE_URL
 FETCH_USER_AGENT: str | None = None
 
-# Optional request/player headers (leave None to omit)
+# Optional request/player header (leave None to omit)
 HTTP_REFERER: str | None = None
-HTTP_ORIGIN: str | None = None
 
 # Retry settings for transient SOURCE_URL fetch failures
 FETCH_RETRIES = 3
@@ -90,7 +89,6 @@ def fetch_text(
     timeout: int = 30,
     user_agent: str | None = None,
     referer: str | None = None,
-    origin: str | None = None,
     retries: int = FETCH_RETRIES,
     retry_delay: float = FETCH_RETRY_DELAY_SECONDS,
 ) -> str:
@@ -98,8 +96,6 @@ def fetch_text(
     headers = {"User-Agent": effective_ua}
     if referer and referer.strip():
         headers["Referer"] = referer.strip()
-    if origin and origin.strip():
-        headers["Origin"] = origin.strip()
 
     last_exc: Exception | None = None
     attempts = max(1, retries)
@@ -265,7 +261,6 @@ def main() -> None:
         timeout=30,
         user_agent=FETCH_USER_AGENT,
         referer=HTTP_REFERER,
-        origin=HTTP_ORIGIN,
     )
     header, entries = parse_entries(raw_text)
 
