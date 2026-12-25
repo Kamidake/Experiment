@@ -1,363 +1,183 @@
 <?xml version="1.0" ?>
 <tv generator-info-name="SportsWebcast-EPG">
   <channel id="live-1">
-    <display-name>TNA</display-name>
-    <icon src="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png"/>
-  </channel>
-  <channel id="live-2">
-    <display-name>San Antonio Spurs vs New York Knicks</display-name>
-    <icon src="https://static.ppvservices.st/assets/thumb/3568f986a2da585dc2bfca033f8a1804-thumbnail.jpg"/>
-  </channel>
-  <channel id="live-3">
-    <display-name>Miami Heat vs Boston Celtics</display-name>
-    <icon src="https://static.ppvservices.st/assets/thumb/b3514e0d70758e30c2b8a6817c2c7bf7-thumbnail.jpg"/>
-  </channel>
-  <channel id="live-4">
-    <display-name>Philadelphia 76ers vs Los Angeles Lakers</display-name>
-    <icon src="https://static.ppvservices.st/assets/thumb/03f78f159e7bc1dcc0c99ea8b19e9719-thumbnail.jpg"/>
-  </channel>
-  <channel id="live-5">
-    <display-name>Oklahoma City Thunder vs Minnesota Timberwolves</display-name>
-    <icon src="https://static.ppvservices.st/assets/thumb/56a3600b6ad7b8a0a77dc000beea72ad-thumbnail.jpg"/>
-  </channel>
-  <channel id="live-6">
     <display-name>WWE Smackdown</display-name>
     <icon src="https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg"/>
   </channel>
-  <channel id="live-7">
-    <display-name>Denver Nuggets vs Golden State Warriors</display-name>
-    <icon src="https://static.ppvservices.st/assets/thumb/b76f52a95342bf4ddcc2b32a1e3246f2-thumbnail.jpg"/>
-  </channel>
-  <channel id="live-8">
+  <channel id="live-2">
     <display-name>WWE RAW</display-name>
     <icon src="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png"/>
   </channel>
-  <channel id="live-9">
+  <channel id="live-3">
     <display-name>WWE NXT</display-name>
     <icon src="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png"/>
   </channel>
-  <channel id="live-10">
+  <channel id="live-4">
     <display-name>AEW</display-name>
     <icon src="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png"/>
   </channel>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <channel id="live-5">
+    <display-name>TNA</display-name>
+    <icon src="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png"/>
+  </channel>
+  <programme start="20261225150000 +0000" stop="20261225180000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261225180000 +0000" stop="20261225210000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261225210000 +0000" stop="20261226000000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261226000000 +0000" stop="20261226030000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261226030000 +0000" stop="20261226060000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261226060000 +0000" stop="20261226090000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261226090000 +0000" stop="20261226120000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-1">
-    <title lang="en">TNA (Live Feed)</title>
+  <programme start="20261226120000 +0000" stop="20261226150000 +0000" channel="live-1">
+    <title lang="en">WWE Smackdown (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-1.</desc>
   </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261225150000 +0000" stop="20261225180000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261225180000 +0000" stop="20261225210000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261225210000 +0000" stop="20261226000000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261226000000 +0000" stop="20261226030000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261226030000 +0000" stop="20261226060000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261226060000 +0000" stop="20261226090000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261226090000 +0000" stop="20261226120000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-2">
-    <title lang="en">San Antonio Spurs vs New York Knicks (Live Feed)</title>
+  <programme start="20261226120000 +0000" stop="20261226150000 +0000" channel="live-2">
+    <title lang="en">WWE RAW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-2.</desc>
   </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261225150000 +0000" stop="20261225180000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261225180000 +0000" stop="20261225210000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261225210000 +0000" stop="20261226000000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261226000000 +0000" stop="20261226030000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261226030000 +0000" stop="20261226060000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261226060000 +0000" stop="20261226090000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261226090000 +0000" stop="20261226120000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-3">
-    <title lang="en">Miami Heat vs Boston Celtics (Live Feed)</title>
+  <programme start="20261226120000 +0000" stop="20261226150000 +0000" channel="live-3">
+    <title lang="en">WWE NXT (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-3.</desc>
   </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261225150000 +0000" stop="20261225180000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261225180000 +0000" stop="20261225210000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261225210000 +0000" stop="20261226000000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261226000000 +0000" stop="20261226030000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261226030000 +0000" stop="20261226060000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261226060000 +0000" stop="20261226090000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261226090000 +0000" stop="20261226120000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-4">
-    <title lang="en">Philadelphia 76ers vs Los Angeles Lakers (Live Feed)</title>
+  <programme start="20261226120000 +0000" stop="20261226150000 +0000" channel="live-4">
+    <title lang="en">AEW (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-4.</desc>
   </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261225150000 +0000" stop="20261225180000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261225180000 +0000" stop="20261225210000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261225210000 +0000" stop="20261226000000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261226000000 +0000" stop="20261226030000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261226030000 +0000" stop="20261226060000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261226060000 +0000" stop="20261226090000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261226090000 +0000" stop="20261226120000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
   </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-5">
-    <title lang="en">Oklahoma City Thunder vs Minnesota Timberwolves (Live Feed)</title>
+  <programme start="20261226120000 +0000" stop="20261226150000 +0000" channel="live-5">
+    <title lang="en">TNA (Live Feed)</title>
     <desc lang="en">Placeholder EPG entry for live-5.</desc>
-  </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-6">
-    <title lang="en">WWE Smackdown (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-6.</desc>
-  </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-7">
-    <title lang="en">Denver Nuggets vs Golden State Warriors (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-7.</desc>
-  </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-8">
-    <title lang="en">WWE RAW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-8.</desc>
-  </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-9">
-    <title lang="en">WWE NXT (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-9.</desc>
-  </programme>
-  <programme start="20261225080000 +0000" stop="20261225110000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261225110000 +0000" stop="20261225140000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261225140000 +0000" stop="20261225170000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261225170000 +0000" stop="20261225200000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261225200000 +0000" stop="20261225230000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261225230000 +0000" stop="20261226020000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261226020000 +0000" stop="20261226050000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
-  </programme>
-  <programme start="20261226050000 +0000" stop="20261226080000 +0000" channel="live-10">
-    <title lang="en">AEW (Live Feed)</title>
-    <desc lang="en">Placeholder EPG entry for live-10.</desc>
   </programme>
 </tv>
