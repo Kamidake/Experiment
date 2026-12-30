@@ -7,18 +7,18 @@ https://admin2.formaturamaxi.com.br/nba7.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba.m3u8
-#EXTINF:-1 tvg-id="live-3" tvg-name="Houston Rockets vs Los Angeles Lakers (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/46198e35ec537a639b27a94122a9dab6-thumbnail.jpg",Houston Rockets vs Los Angeles Lakers (TBA)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://ppv.to/
-https://admin2.formaturamaxi.com.br/nba9.m3u8
-#EXTINF:-1 tvg-id="live-4" tvg-name="Los Angeles Clippers vs Indiana Pacers (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/e08e0efc613af0f5258cffff3d4b0608-thumbnail.jpg",Los Angeles Clippers vs Indiana Pacers (TBA)
+#EXTINF:-1 tvg-id="live-3" tvg-name="Los Angeles Clippers vs Indiana Pacers (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/e08e0efc613af0f5258cffff3d4b0608-thumbnail.jpg",Los Angeles Clippers vs Indiana Pacers (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba3.m3u8
-#EXTINF:-1 tvg-id="live-5" tvg-name="Milwaukee Bucks vs Oklahoma City Thunder (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/db7256f893de96c1eeb3db7a272ef4a8-thumbnail.jpg",Milwaukee Bucks vs Oklahoma City Thunder (TBA)
+#EXTINF:-1 tvg-id="live-4" tvg-name="Milwaukee Bucks vs Oklahoma City Thunder (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/db7256f893de96c1eeb3db7a272ef4a8-thumbnail.jpg",Milwaukee Bucks vs Oklahoma City Thunder (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba6.m3u8
+#EXTINF:-1 tvg-id="live-5" tvg-name="Orlando Magic vs Charlotte Hornets (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/ad52638bf4ad1e67ec333813493db956-thumbnail.jpg",Orlando Magic vs Charlotte Hornets (TBA)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
+https://admin2.formaturamaxi.com.br/nba2.m3u8
 #EXTINF:-1 tvg-id="live-6" tvg-name="Philadelphia 76ers vs Sacramento Kings (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/4b38da6dcaa310e133163318ea160bed-thumbnail.jpg",Philadelphia 76ers vs Sacramento Kings (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
