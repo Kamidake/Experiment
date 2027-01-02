@@ -1,49 +1,57 @@
 #EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz"
-#EXTINF:-1 tvg-id="live-1" tvg-name="Boston Celtics vs Utah Jazz (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/ca292f4bfa6da6f9b2e5eec2a3f329ae-thumbnail.jpg",Boston Celtics vs Utah Jazz (TBA)
+#EXTINF:-1 tvg-id="live-1" tvg-name="Boston Celtics vs Portland Trail Blazers (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/25d6a206ef6b452bbcdfb9b81bd43ef4-thumbnail.jpg",Boston Celtics vs Portland Trail Blazers (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
-https://admin2.formaturamaxi.com.br/nba6.m3u8
-#EXTINF:-1 tvg-id="live-2" tvg-name="Dallas Mavericks vs Houston Rockets (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/80411e5a3d947113875c2bb519b7b347-thumbnail.jpg",Dallas Mavericks vs Houston Rockets (TBA)
+https://admin2.formaturamaxi.com.br/nba4.m3u8
+#EXTINF:-1 tvg-id="live-2" tvg-name="Brooklyn Nets vs Golden State Warriors (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/400f1305eba20b168be73963d42743c3-thumbnail.jpg",Brooklyn Nets vs Golden State Warriors (TBA)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
+https://admin2.formaturamaxi.com.br/nba8.m3u8
+#EXTINF:-1 tvg-id="live-3" tvg-name="Cleveland Cavaliers vs Charlotte Hornets (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/a3f7a7908881877a32ce19e4ac7c92aa-thumbnail.jpg",Cleveland Cavaliers vs Charlotte Hornets (TBA)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
+https://admin2.formaturamaxi.com.br/plus.m3u8
+#EXTINF:-1 tvg-id="live-4" tvg-name="Dallas Mavericks vs Atlanta Hawks (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/25be88ffdb612813db912ed80468ce5b-thumbnail.jpg",Dallas Mavericks vs Atlanta Hawks (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba5.m3u8
-#EXTINF:-1 tvg-id="live-3" tvg-name="Los Angeles Clippers vs Toronto Raptors (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/6aeb18e95845b52484bbe6c8cc1d13cd-thumbnail.jpg",Los Angeles Clippers vs Toronto Raptors (TBA)
+#EXTINF:-1 tvg-id="live-5" tvg-name="Los Angeles Lakers vs Chicago Bulls (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/c15975c8e1109c525346f2f665f514bd-thumbnail.jpg",Los Angeles Lakers vs Chicago Bulls (TBA)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
+https://admin2.formaturamaxi.com.br/nba6.m3u8
+#EXTINF:-1 tvg-id="live-6" tvg-name="Miami Heat vs New Orleans Pelicans (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/dfff35a2a7f6e37d7f6347ca914df8cd-thumbnail.jpg",Miami Heat vs New Orleans Pelicans (TBA)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://ppv.to/
+https://admin2.formaturamaxi.com.br/nba.m3u8
+#EXTINF:-1 tvg-id="live-7" tvg-name="Minnesota Timberwolves vs Indiana Pacers (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/f0c0b35ddaa1aa961adb05593336956d-thumbnail.jpg",Minnesota Timberwolves vs Indiana Pacers (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba3.m3u8
-#EXTINF:-1 tvg-id="live-4" tvg-name="Orlando Magic vs Detroit Pistons (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/5a1989b847f4d7a9161e93d7d94c2e6c-thumbnail.jpg",Orlando Magic vs Detroit Pistons (TBA)
+#EXTINF:-1 tvg-id="live-8" tvg-name="New York Knicks vs Denver Nuggets (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/87207f1512dcf76e0a5d427e913e0fd2-thumbnail.jpg",New York Knicks vs Denver Nuggets (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/nba2.m3u8
-#EXTINF:-1 tvg-id="live-5" tvg-name="Philadelphia 76ers vs Milwaukee Bucks (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/6da702ff924381e780d596db83c6adfb-thumbnail.jpg",Philadelphia 76ers vs Milwaukee Bucks (TBA)
+#EXTINF:-1 tvg-id="live-9" tvg-name="Utah Jazz vs Oklahoma City Thunder (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/0afad4bdbb154cce2df710ba49a0bff6-thumbnail.jpg",Utah Jazz vs Oklahoma City Thunder (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
-https://admin2.formaturamaxi.com.br/nba.m3u8
-#EXTINF:-1 tvg-id="live-6" tvg-name="San Antonio Spurs vs Washington Wizards (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/ebcfd8add79614db7a7421cf8a3567d1-thumbnail.jpg",San Antonio Spurs vs Washington Wizards (TBA)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://ppv.to/
-https://admin2.formaturamaxi.com.br/nba.m3u8
-#EXTINF:-1 tvg-id="live-7" tvg-name="AEW (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",AEW (TBA)
+https://admin2.formaturamaxi.com.br/nba7.m3u8
+#EXTINF:-1 tvg-id="live-10" tvg-name="AEW (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",AEW (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/aew.m3u8
-#EXTINF:-1 tvg-id="live-8" tvg-name="AEW: New Years Smash (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",AEW: New Years Smash (TBA)
+#EXTINF:-1 tvg-id="live-11" tvg-name="TNA (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",TNA (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
-https://admin2.formaturamaxi.com.br/aew.m3u8
-#EXTINF:-1 tvg-id="live-9" tvg-name="TNA (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",TNA (TBA)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://ppv.to/
-https://admin2.formaturamaxi.com.br/abc.m3u8
-#EXTINF:-1 tvg-id="live-10" tvg-name="WWE NXT (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE NXT (TBA)
+https://admin2.formaturamaxi.com.br/abbiecadabri.m3u8
+#EXTINF:-1 tvg-id="live-12" tvg-name="WWE NXT (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE NXT (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/wwe.m3u8
-#EXTINF:-1 tvg-id="live-11" tvg-name="WWE RAW (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE RAW (TBA)
+#EXTINF:-1 tvg-id="live-13" tvg-name="WWE RAW (TBA)" tvg-logo="https://raw.githubusercontent.com/atone77721/LiveGames/refs/heads/main/logos/PPV.png",WWE RAW (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/wwe.m3u8
-#EXTINF:-1 tvg-id="live-12" tvg-name="WWE Smackdown (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg",WWE Smackdown (TBA)
+#EXTINF:-1 tvg-id="live-14" tvg-name="WWE Smackdown (TBA)" tvg-logo="https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg",WWE Smackdown (TBA)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.109 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://ppv.to/
 https://admin2.formaturamaxi.com.br/wwe.m3u8
